@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<!-- Line-art set redrawn from the current Selengut site: lighthouse, ship's wheel, bridge, waves, coral sprig, stamp logo, grid icons.
+     All drawings use stroke="currentColor" and no fill, so a page colours them with CSS `color`. -->
+
+<symbol id="g-lighthouse" viewBox="0 0 140 260">
+ <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 6v10"/><circle cx="70" cy="18" r="2.4"/>
+  <path d="M52 50 Q70 24 88 50"/>
+  <path d="M50 50h40v26H50z"/><path d="M60 50v26M70 50v26M80 50v26"/>
+  <path d="M42 76h56M44 76v-8M96 76v-8M42 68h56M52 68v8M62 68v8M78 68v8M88 68v8"/>
+  <path d="M44 84h52v-8H44z"/>
+  <path d="M50 84 38 228h64L90 84"/>
+  <path d="M48.4 104h43.2M46.7 124h46.6M43.8 158h52.4M42.1 178h55.8"/>
+  <path d="M84 104l-1 20M88 158l1 20M80 104l-.8 20M84 158l.8 20" stroke-width="1"/>
+  <path d="M86 90l6 132M82 90l5 132" stroke-width=".8" opacity=".7"/>
+  <rect x="65" y="138" width="10" height="13" rx="5"/><rect x="66" y="94" width="8" height="10" rx="4"/>
+  <path d="M63 228v-18q7-9 14 0v18"/>
+  <path d="M46 60 4 46M46 66 4 80M94 60l42-14M94 66l42 14" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M14 240q10-16 26-12 8-10 22-4 12-9 26-2 12-8 24 2 12-2 18 16"/>
+  <path d="M24 236q6-6 12-4M58 230q6-4 12 0M96 232q6-2 10 4" stroke-width="1"/>
+  <path d="M0 246q12-5 24 0t24 0 24 0 24 0 24 0 20-2"/>
+  <path d="M8 254q10-4 20 0t20 0 20 0 20 0 20 0 20 0" stroke-width="1"/>
+ </g>
+</symbol>
+
+<symbol id="g-wheel" viewBox="-64 -64 128 128">
+ <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle r="38"/><circle r="32"/><circle r="11"/><circle r="5"/>
+  <g id="g-wheel-spoke">
+   <path d="M-1.6-11v-21M1.6-11v-21"/>
+   <path d="M-2.6-38-3.6-46q-1.4-4 .4-6.4-2.2-1.6-2-4.4.6-3.6 5.2-3.6t5.2 3.6q.2 2.8-2 4.4 1.8 2.4.4 6.4l-1 8"/>
+   <path d="M-3.2-49.5h6.4" stroke-width="1"/>
+   <circle cx="0" cy="-35" r="1.2" stroke-width="1"/>
+  </g>
+  <use href="#g-wheel-spoke" transform="rotate(45)"/>
+  <use href="#g-wheel-spoke" transform="rotate(90)"/>
+  <use href="#g-wheel-spoke" transform="rotate(135)"/>
+  <use href="#g-wheel-spoke" transform="rotate(180)"/>
+  <use href="#g-wheel-spoke" transform="rotate(225)"/>
+  <use href="#g-wheel-spoke" transform="rotate(270)"/>
+  <use href="#g-wheel-spoke" transform="rotate(315)"/>
+  <path d="M0-27a27 27 0 0 1 0 54a27 27 0 0 1 0-54" stroke-width=".8" stroke-dasharray="2 4" opacity=".7"/>
+ </g>
+</symbol>
+
+<symbol id="g-bridge" viewBox="0 0 320 150">
+ <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 104h320M0 110h320"/>
+  <path d="M84 104V42h34v62M202 104V42h34v62"/>
+  <path d="M82 42l18-24 18 24M200 42l18-24 18 24"/>
+  <path d="M84 30l-4-10M118 30l4-10M202 30l-4-10M236 30l4-10M101 18V8M219 18V8"/>
+  <path d="M84 50h34M202 50h34" stroke-width="1"/>
+  <path d="M95 64q6-8 12 0v14H95zM213 64q6-8 12 0v14h-12zM93 90q8-10 16 0v14M211 90q8-10 16 0v14"/>
+  <path d="M118 54h84M118 60h84M118 54v6M202 54v6" stroke-width="1.2"/>
+  <path d="M128 54l8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6" stroke-width=".9"/>
+  <path d="M0 74q50 6 84-22M236 52q34 28 84 22"/>
+  <path d="M14 76v28M30 74v30M46 70v34M62 64v40M258 64v40M274 70v34M290 74v30M306 76v28" stroke-width="1"/>
+  <path d="M118 104q42-26 84 0" stroke-width="1.2"/>
+  <path d="M80 110v14h42v-14M198 110v14h42v-14"/>
+  <path d="M0 132q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 12-2"/>
+  <path d="M10 142q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke-width="1"/>
+ </g>
+</symbol>
+
+<symbol id="g-waves" viewBox="0 0 420 150">
+ <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 140c34-2 56-46 98-56 34-8 58 12 50 36-6 16-28 18-34 4-4-12 8-20 16-12"/>
+  <path d="M10 140c32-4 52-40 88-48 26-6 46 8 42 26-3 11-15 14-21 6"/>
+  <path d="M22 141c28-4 46-30 76-36 18-4 32 4 32 16"/>
+  <path d="M36 142c22-4 38-20 60-24"/>
+  <path d="M140 140c34-2 56-60 104-70 38-8 64 14 54 42-7 18-32 20-38 4-5-13 9-22 18-13"/>
+  <path d="M152 140c32-4 54-50 92-60 30-6 52 10 46 32-4 13-18 16-24 7"/>
+  <path d="M166 141c28-4 46-40 78-48 20-4 36 4 36 18"/>
+  <path d="M182 142c22-4 38-26 62-32"/>
+  <path d="M290 140c30-2 50-40 86-48 28-6 46 10 40 30-5 13-23 14-27 3-3-9 6-15 12-9"/>
+  <path d="M302 140c28-4 46-34 76-40 22-4 36 8 32 22"/>
+  <path d="M316 141c24-4 40-24 62-28"/>
+  <path d="M98 84c-4-8-12-12-20-10M244 70c-6-10-16-14-26-10M376 92c-4-7-11-10-18-8" stroke-width="1"/>
+  <path d="M0 147h420" stroke-width="1"/>
+ </g>
+</symbol>
+
+<symbol id="g-sprig" viewBox="0 0 140 260">
+ <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 258c-3-40 5-70-2-110-5-32 3-70-4-120"/>
+  <path d="M69 212c-16-14-26-32-30-56M71 186c18-14 28-34 32-60M68 140c-14-12-22-30-24-52M69 112c14-12 22-30 24-52M66 74c-8-10-12-22-12-36M67 60c8-8 12-20 12-32"/>
+  <path d="M54 180c-8-2-14-8-16-14M88 160c8-2 13-6 15-13M52 118c-8-2-13-8-14-14M86 92c7-2 12-7 14-13" stroke-width="1"/>
+  <g stroke-width="1">
+   <path d="M39 156q-6-8-2-15 6 6 2 15zM103 126q6-8 2-15-6 6-2 15zM44 88q-6-8-2-15 6 6 2 15zM93 60q6-8 2-15-6 6-2 15zM54 38q-5-7-1-13 5 5 1 13zM79 28q5-7 1-13-5 5-1 13zM64 28q-2-9 2-14 3 6-2 14z"/>
+   <path d="M46 196q-8-4-9-11 8 2 9 11zM94 172q8-4 9-11-8 2-9 11zM50 132q-8-4-9-11 8 2 9 11zM90 104q8-4 9-11-8 2-9 11zM57 70q-7-3-8-10 7 2 8 10zM82 50q7-3 8-10-7 2-8 10z"/>
+  </g>
+ </g>
+</symbol>
+
+<symbol id="g-stamp" viewBox="0 0 200 200">
+ <defs>
+  <path id="g-stamp-top" d="M30 100a70 70 0 0 1 140 0"/>
+  <path id="g-stamp-bot" d="M17 100a83 83 0 0 0 166 0"/>
+ </defs>
+ <g fill="none" stroke="currentColor">
+  <circle cx="100" cy="100" r="94" stroke-width="2.4"/>
+  <circle cx="100" cy="100" r="89" stroke-width="1"/>
+  <circle cx="100" cy="100" r="64" stroke-width="1.4"/>
+ </g>
+ <g fill="currentColor" font-family="'Cormorant Garamond','Libre Baskerville',Georgia,serif" font-size="15" letter-spacing="2.4">
+  <text text-anchor="middle"><textPath href="#g-stamp-top" startOffset="50%">coaching | consulting</textPath></text>
+  <text text-anchor="middle"><textPath href="#g-stamp-bot" startOffset="50%">education | leadership</textPath></text>
+  <text x="100" y="108" text-anchor="middle" font-family="Allura,'Great Vibes',cursive" font-size="44" letter-spacing="0">Selengut</text>
+  <text x="100" y="130" text-anchor="middle" font-size="9.5" letter-spacing="3.2">ITA SELENGUT</text>
+ </g>
+ <g fill="currentColor"><circle cx="21" cy="100" r="2"/><circle cx="179" cy="100" r="2"/></g>
+</symbol>
+
+<!-- grid icons, 48x48 -->
+<symbol id="i-spark" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8a10 10 0 0 0-6 18c2 1.6 2.6 3 2.6 5h6.8c0-2 .6-3.4 2.6-5a10 10 0 0 0-6-18z"/><path d="M20.6 35h6.8M21.6 39h4.8M24 2v2M10 10l1.6 1.6M38 10l-1.6 1.6M5 22h2M41 22h2"/></g></symbol>
+<symbol id="i-compass" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="14" stroke-width="1"/><path d="M24 10l4 14-4 14-4-14z"/><path d="M24 24l4 0" stroke-width="1"/><path d="M24 4v3M24 41v3M4 24h3M41 24h3" stroke-width="1"/></g></symbol>
+<symbol id="i-cycle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="3"/><path d="M19 18q5-5 10 0"/><circle cx="10" cy="31" r="3"/><path d="M5 40q5-5 10 0"/><circle cx="38" cy="31" r="3"/><path d="M33 40q5-5 10 0"/><path d="M31 13q6 4 7 11M17 13q-6 4-7 11M18 42h12" stroke-dasharray="2 3"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40c12 2 24-4 32-16 2-3 4-7 6-12"/><path d="M33 13l9-1 1 9"/><path d="M8 44c10 0 20-4 26-10" stroke-width="1" opacity=".6"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14c-6-4-13-5-20-4v26c7-1 14 0 20 4 6-4 13-5 20-4V10c-7-1-14 0-20 4z"/><path d="M24 14v26"/><path d="M9 17c4 0 8 1 11 3M9 22c4 0 8 1 11 3M9 27c4 0 8 1 11 3M28 20c3-2 7-3 11-3M28 25c3-2 7-3 11-3M28 30c3-2 7-3 11-3" stroke-width="1"/></g></symbol>
+<symbol id="i-team" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="5"/><path d="M14 40v-6a10 10 0 0 1 20 0v6"/><circle cx="10" cy="19" r="4"/><path d="M2 40v-4a8 8 0 0 1 10-7.8"/><circle cx="38" cy="19" r="4"/><path d="M46 40v-4a8 8 0 0 0-10-7.8"/></g></symbol>
+<symbol id="i-chain" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 27l-6 6a6 6 0 0 1-8.5-8.5l7-7a6 6 0 0 1 8.5 0"/><path d="M27 21l6-6a6 6 0 0 1 8.5 8.5l-7 7a6 6 0 0 1-8.5 0"/><path d="M19 29l10-10" stroke-width="1"/></g></symbol>
+<symbol id="i-ribbon" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="12"/><circle cx="24" cy="18" r="8.5" stroke-width="1"/><path d="M24 13l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" stroke-width="1"/><path d="M17 28l-4 15 6-3 3 5 2-14M31 28l4 15-6-3-3 5-2-14"/></g></symbol>
+<symbol id="i-crown" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36l-2-22 11 10 9-14 9 14 11-10-2 22z"/><path d="M6 40h36"/><circle cx="24" cy="29" r="2" stroke-width="1"/><circle cx="14" cy="31" r="1.5" stroke-width="1"/><circle cx="34" cy="31" r="1.5" stroke-width="1"/></g></symbol>
+</defs>
+</svg>

@@ -1,0 +1,111 @@
+Where on the page,Text,More text,Link,Code (don't change)
+Browser tab and search results,,,,
+Title in the browser tab and on Google,Selengut Coaching and Consulting | Making Great Leaders Extraordinary,,,meta.title
+Short description on Google,"Leadership coaching, professional development and consulting for principals, Heads of School and school leadership teams, with Ita Selengut, M.S.Ed.",,,meta.description
+Top of every page,,,,
+Thin bar at the very top,We can help set up every person on your team for success.,,,top.text
+Link in the thin bar,Schedule a free consult,,,top.link
+Menu: About,About,,,nav.about
+Menu: Coaching,Coaching,,,nav.coaching
+Menu: Professional Development,Professional Development,,,nav.pd
+Menu: The Leader Within,The Leader Within,,,nav.leader
+Menu: Leadership Lens,Leadership Lens,,,nav.lens
+Menu: Contact,Contact,,,nav.contact
+Menu button on phones,Menu,,,nav.menu
+First screen,,,,
+Small line above the headline,"Ita Selengut, M.S.Ed., Leadership Coach",,,hero.by
+Big headline,Making Great Leaders Extraordinary.,,,hero.title
+Paragraph under the headline,"I coach principals, Heads of School and the teams around them. I’ve spent 25 years in chinuch and school leadership, more than 12 of them as the founding principal of a school that opened with four students. I know what your week actually looks like.",,,hero.text
+First button,Schedule a free consult,,,hero.btn1
+Second button,How coaching works,,,hero.btn2
+Are You Looking To:,,,,
+Greeting line,"Dear Board Members, Principals, Educational Leaders and Teachers,",,,look.salute
+Script heading,Are You Looking To:,,,look.title
+Box 1 (top left),Inspire *Change*,,,look
+Box 2,MOTIVATE *not just* MANAGE,,,look
+Box 3 (tall box),Engage Students in the *Learning Process*,,,look
+Box 4 (top right),*Update & Upgrade*,,,look
+Box 5 (wide box),Make Learning *relevant*,,,look
+Box 6,BUILD A TEAM,,,look
+Box 7 (bottom left),Strengthen your Weakest Links,,,look
+Box 8,Adopt *best* practices,,,look
+"Box 9 (wide box, bottom right)",EMPOWER YOUR *administrators* to Lead Effectively,,,look
+How I Can Help,,,,
+Heading,How I Can Help,,,help.title
+Small line under the heading,Leadership coaching · Professional development · Organizational consulting,,,help.sub
+Paragraphs,"Most of the leaders I work with are already good at what they do. They’re also carrying a lot: the emails, the parent calls, the staff issue that keeps coming back, the plans that never quite get started. Coaching gives you time to step back from all of that, look at the situation honestly and decide what you’ll do next.
+I don’t hand people a list of answers. I ask questions, I tell you what I see, and I help you build habits that make your school less dependent on you.",,,help.text
+Service (title | description),One-on-one coaching,"For principals, Heads of School and executive directors. You bring what’s on your desk, whether that’s a hard conversation or a team that leans on you too much.",,offer
+Service (title | description),Professional development,"Workshops for faculties and leadership teams, planned around your school and practical enough to use the next day.",,offer
+Service (title | description),Leadership teams,"I work with administrative teams on roles and accountability, so the school runs on clear systems and not on one person’s stamina.",,offer
+Service (title | description),The Leader Within,"A cohort of about 15 principals who meet for professional development, coaching and mentorship, and who learn a great deal from each other.",,offer
+What I Believe (navy band),,,,
+Heading,What I Believe,,,believe.title
+Belief (title | description),From reactive to intentional,You can spend a whole day leading without once leading on purpose. Coaching makes room to choose.,,belief
+Belief (title | description),From managing to leading,Keeping a school running is one job. Building a school where people grow is another.,,belief
+Belief (title | description),From imposing to empowering,Getting someone to comply isn’t the same as helping them take ownership.,,belief
+Belief (title | description),From potential to possibility,"I see greatness where others see limitations, and much of my work is helping people see it in themselves.",,belief
+Professional Development,,,,
+Heading,Professional Development,,,pd.title
+Small line under the heading,"Interactive workshops for teachers, principals and leadership teams.",,,pd.sub
+Workshop (title | description),From Excuses to Excellence [New this year],"Using a coaching lens to help students build grit, ownership and follow-through.",,workshop
+Workshop (title | description),Relationships to a T,"Relationships seen through the teachings of Tomer Devorah, with practical use for staff culture, leadership and students.",,workshop
+Workshop (title | description),Don’t Be Color Blind,Learning to speak the language your students understand.,,workshop
+Workshop (title | description),From Tension to Trust: De-escalation Essentials,"What happens in the brain during escalation, and how to help students, and ourselves, regulate.",,workshop
+Workshop (title | description),The Beauty of the Forest and the Trees Within,A model Chumash session with a method that carries across Chumash and Tanach.,,workshop
+Workshop (title | description),Spark Their Flame,How to create real “aha!” moments that lead students to take ownership.,,workshop
+Workshop (title | description),Character + Competence = Trust,A hands-on team session that ends with a shared mission statement.,,workshop
+Button under the workshops (text | | where it goes),The full list of sessions,,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/professional-development-presentations,pd.btn
+Let’s Begin! (mauve band),,,,
+Script heading,Let’s Begin!,,,begin.title
+Small line under the heading,The first consultation is free.,,,begin.sub
+Line before the list,I’m here to help if you’re looking to:,,,begin.lead
+List item,Enhance your leadership strategies,,,option
+List item,Empower your leaders & educators,,,option
+List item,Create a more engaging & exciting learning environment,,,option
+Line after the list,"Tell me what’s going on, and we’ll see together whether coaching is the right fit.",,,begin.text
+Button,Schedule a free consult,,,begin.btn
+About Me,,,,
+Heading,About Me,,,about.title
+Small line under the heading,"Ita Selengut, M.S.Ed.",,,about.sub
+Paragraphs,"After teaching in schools across Brooklyn, NY for over a decade, my family moved to Waterbury, CT in 2013 to start a Bais Yaakov High School for the young and growing community there. We opened in a little house-turned-school building with four students. B’ezras Hashem, it grew to serve nearly 100 young women.
+Those years brought challenges and triumphs, usually with limited resources. I learned a great deal about leadership, resilience and education, and I was privileged to be mentored by extraordinary leaders and educators who shaped me and my school.
+In June 2025 I left the principal’s office to coach and consult full time. Now I get to pass on what I learned to others in chinuch and leadership.",,,about.text
+Sign-off in script,"Warmly,",,,sign.warm
+Name in the sign-off,"Ita Selengut,",,,sign.name
+Letters after the name,M.S.Ed.,,,sign.cred
+Title under the name,Leadership Coach,,,sign.role
+The Leader Within,,,,
+Heading,The Leader Within,,,leader.title
+Small line under the heading,A cohort of about 15 principals,,,leader.sub
+Paragraph,"Our school leaders are among our community’s most precious resources. The Leader Within brings together about 15 principals who want to grow, for professional development, individual and group coaching, mentorship, and time with colleagues who understand the job.",,,leader.text
+Button (text | | where it goes),About the cohort,,#contact,leader.btn
+Quote,"“To cultivate exceptional school leaders who lead with vision, intention, menuchas hanefesh, and harchavas hadaas.”",,,leader.quote
+Leadership Lens,,,,
+Heading (*stars* make a word mauve),Leadership *Lens*,,,lens.title
+Line under the heading,Leadership Thinking… Out Loud.,,,lens.tag
+Small spaced line,Ideas Worth Thinking About. Conversations Worth Having.,,,lens.sub
+Short line,"Three-minute insights to encourage, challenge, and inspire leaders.",,,lens.three
+Welcome paragraph,"Welcome to Leadership Lens, where leadership thinking is shared out loud. These three-minute insights are an invitation to pause, reflect, and grow. Each issue offers practical ideas, thoughtful perspectives, and meaningful questions designed to encourage, challenge, and inspire leaders. My hope is that every Leadership Lens leaves you with one idea worth thinking about, one conversation worth having, and one small step that creates lasting impact.",,,lens.intro
+Piece (title | one line | link),Before We Blame Sudoku… Look in the Mirror First,Six questions every teacher should regularly ask herself.,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Piece (title | one line | link),"Mah Jong, Anyone?",My brain is busy surviving. Use your own learning struggle to lead with greater compassion and understanding.,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Piece (title | one line | link),Abolish This Word,"Before we label a student’s behavior, let’s ask: what skill is she missing?",https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Piece (title | one line | link),What If They’re Not Malicious,Taking “lack of skill or lack of will” into our adult lives.,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Piece (title | one line | link),Energy ≠ Achrayus,Leadership and accomplishment aren’t just about energy. They’re about responsibility.,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Piece (title | one line | link),The Two-Test Rule,Before you ask your teachers to make a change.,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,piece
+Sign-up heading,Join the Leadership Lens circle,,,lens.join
+Grey text inside the email box,Your email address,,,lens.placeholder
+Sign-up button (text | | Mailchimp sign-up link),Subscribe,,https://selengutconsulting.us2.list-manage.com/subscribe?u=9d15c6fecaf2f15ce6f42264e&id=316d90bf0b,lens.btn
+Link under the sign-up (text | | where it goes),All past pieces,,https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens,lens.past
+Contact,,,,
+Heading,Contact,,,contact.title
+Small line under the heading,Let’s talk.,,,contact.sub
+Note,This opportunity can be funded through NYC Title Grants.,,,contact.note
+Button (opens an email to you),Schedule a free consult,,,contact.btn
+Email address (address | label),iselengut@selengutconsulting.com,Email,,contact.email
+Phone (number | label),917-757-6410,Phone,,contact.phone
+Website (address | label),selengutconsulting.com,Website,,contact.web
+Footer,,,,
+Line beside the logo,Making great leaders extraordinary.,,,foot.tag
+Small spaced line,Consulting · Coaching · Education · Leadership,,,foot.services
+Copyright line,© 2026 Selengut Coaching and Consulting,,,foot.copy
