@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /*@ART-START@*/
 /* Engravings and washes as alpha masks (paint with color). Logos are full-colour images. */
@@ -36,7 +36,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 html,body{background:#fff}
-body{margin:0;color:var(--ink);font:500 20px/1.75 var(--serif);overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 16px/1.85 var(--sans);overflow-x:clip}
 a{color:var(--mauve)}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
 .dark a:focus-visible,.dark button:focus-visible,.dark input:focus-visible{outline-color:#fff}
@@ -74,6 +74,7 @@ section{position:relative;overflow-x:clip}
 .wr{color:var(--wr)}.wb{color:var(--wb)}
 .dark .plate .ink{color:#fff}
 .dark .wr{color:#E59BBE}.dark .wb{color:#7F98E0}
+.hero .wr,.hero .wb,.believe .wr,.believe .wb{color:#F7B2C6}
 
 /* top bar + header */
 .top{background:var(--navyd);text-align:center;padding:10px var(--side);font:italic 500 17px/1.5 var(--serif);color:#fff}
@@ -96,10 +97,10 @@ nav a:hover{color:var(--mauve)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:clamp(560px,74vh,720px);padding-top:64px;padding-bottom:40px}
 .hero h1{color:#fff}
 .by{font:700 13px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin-bottom:22px}
-.lede{font:500 clamp(20px,1.7vw,23px)/1.6 var(--serif);margin-top:26px;max-width:31em;color:#E4E8F5}
+.lede{font:400 clamp(16px,1.25vw,18px)/1.85 var(--sans);margin-top:26px;max-width:31em;color:#E4E8F5}
 .hp{width:min(100%,430px);justify-self:center}
-.hp .w1{width:70%;left:-10%;top:2%;opacity:.5}
-.hp .w2{width:72%;right:-14%;bottom:2%;opacity:.5;transform:rotate(-18deg)}
+.hp .w1{width:70%;left:-10%;top:2%;opacity:.4}
+.hp .w2{width:72%;right:-14%;bottom:2%;opacity:.24;transform:rotate(-18deg)}
 .hp .ink{width:100%;opacity:.95}
 
 /* are you looking to */
@@ -135,18 +136,18 @@ nav a:hover{color:var(--mauve)}
 .help .text h2+.sub+p{margin-top:26px}
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);margin-top:clamp(52px,6vw,84px)}
 .offers div{border-top:2px solid var(--navy);padding:22px 0 26px}
-.offers h3{font-size:21px;letter-spacing:.07em}
+.offers h3{font:italic 600 28px/1.2 var(--serif);text-transform:none;letter-spacing:0}
 .offers p{margin-top:8px}
 
 /* what I believe */
 .believe{text-align:center;margin:calc(var(--edge)*.45) 0}
 .believe h2{color:#fff}
 .beliefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(40px,6vw,96px);max-width:940px;margin:50px auto 0}
-.beliefs h3{font-size:23px;letter-spacing:.08em;color:var(--pink)}
+.beliefs h3{font:italic 600 30px/1.2 var(--serif);text-transform:none;letter-spacing:0;color:var(--pink)}
 .beliefs p{margin-top:10px;color:#E4E8F5}
 .sp{position:absolute;right:max(4vw,24px);bottom:20px;width:clamp(110px,10vw,150px);z-index:1}
-.sp .w1{width:118%;left:-24%;top:-6%;opacity:.5}
-.sp .w2{width:90%;right:-26%;bottom:-6%;opacity:.5}
+.sp .w1{width:118%;left:-24%;top:-6%;opacity:.4}
+.sp .w2{width:90%;right:-26%;bottom:-6%;opacity:.24}
 .sp .ink{width:100%;opacity:.9}
 
 /* professional development */
@@ -155,7 +156,7 @@ nav a:hover{color:var(--mauve)}
 .sessions li{position:relative;padding:20px 0 22px 26px;border-top:1px solid var(--line)}
 .sessions li::before{content:"";position:absolute;left:2px;top:30px;width:8px;height:8px;background:var(--mauve);transform:rotate(45deg)}
 .sessions b{display:block;font:700 22px/1.3 var(--serif);color:var(--navy)}
-.sessions li>span{display:block;margin-top:5px;font-size:18.5px;line-height:1.6}
+.sessions li>span{display:block;margin-top:6px;font-size:15.5px;line-height:1.75}
 .new{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--mauve);padding:5px 8px;margin-left:10px;white-space:nowrap;vertical-align:3px}
 .pd .btn{margin-top:44px}
 
@@ -184,7 +185,7 @@ nav a:hover{color:var(--mauve)}
 .ap .logo-badge{position:relative;z-index:1;width:88%;margin:0 auto}
 .about .text{max-width:36em}
 .about .story{margin-top:26px}
-.about .story::first-letter{float:left;font:700 74px/.8 var(--serif);color:var(--mauve);padding:9px 10px 0 0}
+.about .story::first-letter{float:left;font:700 96px/.8 var(--serif);color:var(--mauve);padding:7px 12px 0 0}
 .sign{margin-top:30px}
 .sign .warm{font:400 58px/1 var(--script);color:var(--mauve)}
 .sign .nm{font:700 28px/1.2 var(--serif);color:var(--navy);margin-top:10px}
@@ -201,7 +202,7 @@ blockquote{margin:0;font:italic 600 clamp(27px,2.5vw,36px)/1.42 var(--serif);col
 /* leadership lens */
 .lens{text-align:center;padding:clamp(80px,8vw,110px) 0 clamp(90px,10vw,130px)}
 .lens h2{font-size:clamp(44px,5vw,72px)}
-.lens h2 .m{color:var(--mauve)}.help em{font-style:italic;color:var(--mauve)}p{text-wrap:pretty}
+.lens h2 .m{color:var(--mauve)}.help em{font:italic 600 1.24em/1 var(--serif);color:var(--mauve)}p{text-wrap:pretty}
 .tag{font:italic 600 clamp(25px,2.3vw,32px)/1.3 var(--serif);color:var(--navy);margin-top:12px}
 .dia{display:flex;align-items:center;gap:14px;margin:26px auto;max-width:420px}
 .dia::before,.dia::after{content:"";flex:1;height:1px;background:var(--mauve)}
@@ -233,7 +234,7 @@ blockquote{margin:0;font:italic 600 clamp(27px,2.5vw,36px)/1.42 var(--serif);col
 /* contact */
 .contact{background:#fff}
 .contact .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:start}
-.contact .note{font-style:italic;margin-top:24px;max-width:27em}
+.contact .note{font:italic 500 21px/1.5 var(--serif);margin-top:24px;max-width:27em}
 .contact .btn{margin-top:28px}
 .ways div{border-bottom:1px solid rgba(156,70,115,.3);padding:16px 0}
 .ways div:first-child{border-top:2px solid var(--navy)}
@@ -280,7 +281,7 @@ footer ul a:hover{color:var(--pink)}
   .offers,.beliefs,.sessions,.pieces{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
-  body{font-size:19px}
+  body{font-size:15.5px}
   header .w{min-height:78px}
   .brand{gap:10px}
   .brand .logo-mark{width:46px}
