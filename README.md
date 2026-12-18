@@ -8,7 +8,17 @@ Design files for the new selengutconsulting.com homepage.
 - `index.html`: overview page that shows both concepts.
 - `concept-2-navy.html`: Navy & Mauve concept (not chosen, kept for reference).
 
-The approved page still has preview-only parts that come out before it goes live: the "Design preview" footer line and the preview script.
+## Live site
+
+`docs/` is the live site for selengutconsulting.com (GitHub Pages publishes this folder from the `main` branch).
+Don't edit `docs/index.html` by hand. Change `concept-1-watercolor.html`, then rebuild:
+
+```
+python3 build/make_live.py
+node build/make_share_image.js
+```
+
+`make_live.py` removes the preview-only parts, adds the real page title, description and site icons, sends the Leadership Lens box to Mailchimp and links "The full list of sessions" to the Professional Development page. `make_share_image.js` makes `docs/share.jpg`, the picture shown when someone shares the link.
 
 ## Folders
 
@@ -21,4 +31,4 @@ The approved page still has preview-only parts that come out before it goes live
 
 ## Not done yet
 
-Connecting a Google Doc so text edits update the site, and hosting on selengutconsulting.com with GitHub Pages. See `handoff/HANDOFF.md`.
+Connecting a Google Doc so text edits update the site. See `handoff/HANDOFF.md`.
