@@ -4,7 +4,7 @@
   "recipient": "ai",
   "kind": "design",
   "objective": "Put the approved Watercolour (bolder) homepage live on selengutconsulting.com, hosted on GitHub Pages, with all of its text edited in a Google Doc that updates the website automatically. The owner must be able to edit every piece of text easily without touching code.",
-  "current_state": "Design is finished and approved: the bolder Watercolour concept (navy first screen with a white lighthouse engraving over mauve and blue washes, navy and mauve bands with painted edges, \"Are You Looking To:\" boxes as painted swatches, full Leadership Lens section). Hosting (GitHub Pages) and editing (Google Doc) were chosen by the user on 2026-12-18; nothing for either has been built or set up yet. Drafts from a rejected Google Sheet + Netlify start exist (see Artifacts). All files are saved in the user's GitHub repository (see Artifacts); the site is not built or switched on there yet. The domain still forwards to the old Google Site, and nothing on the domain or email has been changed. On 2026-12-18 the owner edited all page text in the copy doc (see Artifacts); the page, build/content.py and the preview link have the final text. No feedback is outstanding. Checked at 1440, 700 and 400 px: no sideways scrolling.",
+  "current_state": "Design is finished and approved: the bolder Watercolour concept (navy first screen with the lighthouse in navy on a faded-pink painted card, navy and mauve bands with painted edges, \"Are You Looking To:\" boxes as painted swatches, full Leadership Lens section). Hosting (GitHub Pages) and editing (Google Doc) were chosen by the user on 2026-12-18; nothing for either has been built or set up yet. Drafts from a rejected Google Sheet + Netlify start exist. All files are saved in the user's GitHub repository; the site is not built or switched on there yet. Domain and email settings are unchanged; the domain still forwards to the old Google Site. On 2026-12-18 the owner edited all page text in the copy doc (see Artifacts); the page, build/content.py and the preview link have the final text. No feedback is outstanding. Widths checked: 1440, 700, 400 px.",
   "decisions": [
     {
       "what": "The live design is Watercolour (bolder), concept-1-watercolor.html, not Navy & Mauve.",
@@ -12,15 +12,15 @@
     },
     {
       "what": "Text is edited in a Google Doc that the website reads automatically.",
-      "why": "User chose Google Doc over Google Sheet, an editor page on the site, or the Squarespace builder. The goal is that the owner can edit all text very easily and the site updates itself."
+      "why": "User chose it over a Google Sheet, an editor page or the Squarespace builder, so the owner can edit all text easily."
     },
     {
       "what": "Host on GitHub Pages, using the user's connected GitHub account (miriselengut).",
-      "why": "User: \"already connected to github, so use that.\" Chosen after the user had the 60-day timer pause explained: GitHub pauses a free account's scheduled check of the Doc if about two months pass with no changes."
+      "why": "User: \"already connected to github, so use that.\" Agreed after hearing that GitHub pauses a free account's scheduled Doc check after about two months with no changes."
     },
     {
       "what": "The site goes on the domain selengutconsulting.com.",
-      "why": "User request. The domain is registered at Squarespace, which only holds the domain and currently forwards visitors to the Google Site; Squarespace cannot host a custom-built site as is."
+      "why": "User request. The domain is registered at Squarespace, which only forwards it to the Google Site and cannot host a custom-built site."
     },
     {
       "what": "Email for @selengutconsulting.com must keep working: change only the website records in Squarespace, never the email records.",
@@ -41,19 +41,27 @@
     {
       "what": "Leadership Lens gets its own full section, using the content from the current site's Leadership Lens page.",
       "why": "User pointed out the previews said nothing about Leadership Lens."
+    },
+    {
+      "what": "Type mix: Cormorant caps headings and italic titles, Montserrat body, Libre Baskerville for the How I Can Help intro.",
+      "why": "User found one serif repeated everywhere, then all-sans text repetitive."
+    },
+    {
+      "what": "Hero art: navy lighthouse on a faded-pink painted card (art-swatch-b, two layers).",
+      "why": "User found see-through washes on navy neon-ish; see-through pink on navy turns lilac."
     }
   ],
   "dead_ends": [
     {
       "what": "Starting the Google Sheet + Netlify setup without asking.",
-      "why": "User: \"do not make descions. why starting with google drive and netlify??\" Ask before choosing any tool, account, repository name or service. The drafts from that attempt (xlsx, CSV loader) are reusable only as reference."
+      "why": "User: \"do not make descions. why starting with google drive and netlify??\" Ask before choosing any tool, account, repository name or service."
     },
     {
       "what": "Four-concept rounds (v1 to v4).",
       "why": "v2 \"looks to much like ai created it\"; v4 concepts were \"all too similar\". Replaced by two very different concepts, then one was chosen."
     },
     {
-      "what": "Heavy, opaque watercolour splotches.",
+      "what": "Heavy, opaque watercolour splotches; bright see-through washes on navy.",
       "why": "User wanted them \"more delicate/transprent\". The current washes are thin two-layer glazes."
     },
     {
@@ -62,7 +70,7 @@
     },
     {
       "what": "Squarespace builder, Netlify and Cloudflare Pages for hosting.",
-      "why": "Not chosen. Squarespace would mean rebuilding the design in its builder and editing there instead of in a Google Doc; Cloudflare would mean moving all domain settings, including email."
+      "why": "Not chosen. Squarespace means rebuilding the design in its builder; Cloudflare means moving all domain settings, email included."
     },
     {
       "what": "Old coral logo and old round stamp logo.",
