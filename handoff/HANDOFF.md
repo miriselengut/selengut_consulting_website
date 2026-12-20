@@ -7,7 +7,7 @@ _State snapshot for a new AI session. Trust it over assumptions; settled decisio
 Keep https://selengutconsulting.com (Ita Selengut's coaching homepage) running on GitHub Pages with the designer's v3 design, its words edited by the owner in a published Google Doc that updates the site automatically. Any design or code change must be previewed and explicitly approved before it goes live.
 
 ## Current state
-LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved changes, built into docs/ on main by build/make_live_v3.py --doc from the owner's published Google Doc. The owner's first Doc edits went live at 22:11 UTC on 2026-12-20 (commit d51c25a by github-actions[bot]); checked on the live site at 1440 and 390 px wide: no sideways scroll, no page errors, workshop count 1 / 7, all 7 drawings present. main is at 2657b10 (handoff notes); branch preview is at afbda66, behind main only by text and notes commits. Nothing uncommitted, nothing waiting for approval. HTTPS: certificate issued 2026-12-20, valid to Mar 20 2027, Enforce HTTPS on, http and www redirect to https://selengutconsulting.com. OPEN PROBLEM: the hourly Doc job runs fine when started by hand (two manual runs, both green) but GitHub had started 0 scheduled runs between 18:55 and 22:21 UTC on 2026-12-20; the job file, default branch (main), public visibility and workflow state (active) were checked and look right. This session can read GitHub's Actions run list (api.github.com returned 200 on 2026-12-20) and push to the repo, but cannot change GitHub settings or Squarespace DNS: the owner does those by hand.
+LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved changes, built into docs/ on main by build/make_live_v3.py --doc from the owner's published Google Doc. The owner's first Doc edits went live at 22:11 UTC on 2026-12-20 (commit d51c25a by github-actions[bot]); checked on the live site at 1440 and 390 px wide: no sideways scroll, no page errors, workshop count 1 / 7, all 7 drawings present. After d51c25a, main has only handoff-notes commits; branch preview is at afbda66, behind main only by text and notes commits. Nothing uncommitted, nothing waiting for approval. HTTPS: certificate issued 2026-12-20, valid to Mar 20 2027, Enforce HTTPS on, http and www redirect to https://selengutconsulting.com. The hourly Doc job runs on its own: GitHub's first scheduled run started 22:32 UTC on 2026-12-20 (9 minutes after its :23 slot) and finished green with no change, because the Doc matched the site. Before that, from 18:55 to 22:21 UTC, GitHub started no scheduled runs; manual runs worked throughout. This session can read GitHub's Actions run list (api.github.com returned 200 on 2026-12-20) and push to the repo, but cannot change GitHub settings or Squarespace DNS: the owner does those by hand.
 
 ## Decisions (settled, do not reopen)
 - **Host on GitHub Pages from the public repo miriselengut/selengut_consulting_website, branch main, folder /docs.**: User: "already connected to github, so use that." GitHub Pages on the free plan needs a public repo; user: "changed to public. go ahead".
@@ -35,7 +35,7 @@ LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved c
 - **Designer's page and font licenses** at `design-v3/reference.html, design-v3/licenses/`: final, unchanged from the designer
 - **Page builder and Doc reader** at `build/make_live_v3.py (options --doc, --out FOLDER), build/site_copy.py`: current
 - **Current site text and the Doc's address** at `build/site-copy.json, build/doc-address.txt`: current; site-copy.json is rewritten by each build with --doc
-- **Hourly Doc job** at `.github/workflows/update-text-from-doc.yml`: works by hand; schedule not firing yet
+- **Hourly Doc job** at `.github/workflows/update-text-from-doc.yml`: current; runs hourly (first scheduled run 2026-12-20 22:32 UTC) and by hand
 - **Workshop drawings and their scripts** at `art-sources/scripts/draw_workshop_icons.py, render_workshop_icons.js, paint_workshop_icons.py; output art-sources/icons/workshops/*.png`: current; 7 drawings
 - **Share picture script; first Word version of the Doc** at `build/make_share_image.js; build/make_copy_doc.py`: current
 - **Preview of the v3 changes (claude.ai artifact, shared with the organization)** at `https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V`: approved and live; its text is older than the Doc's
@@ -53,7 +53,7 @@ LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved c
 - **Job's Python package**: `pillow==13.0.0`
 - **Scheduled-run check**: `https://api.github.com/repos/miriselengut/selengut_consulting_website/actions/runs?event=schedule`
 - **Rebuild from the Doc**: `python3 build/make_live_v3.py --doc`
-- **Last site change and last commit on main**: `d51c25a, 2657b10`
+- **Last site change (text from the Doc)**: `d51c25a`
 - **Error GitHub showed before the domain fix**: `NotServedByPagesError`
 - **Mailchimp address the Lens box posts to (field EMAIL)**: `https://selengutconsulting.us2.list-manage.com/subscribe/post?u=9d15c6fecaf2f15ce6f42264e&id=316d90bf0b`
 - **Contact email and phone on the site**: `iselengut@selengutconsulting.com, 917-757-6410`
@@ -76,10 +76,8 @@ LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved c
 - When a new workshop is added or a workshop title is renamed in the Doc, its card has no drawing: icons are matched by exact title in build/make_live_v3.py. Draw one in the same style and preview it.
 
 ## Open items
-- **Next step:** Check the scheduled-run address in Verbatim for runs with event schedule, and report the result to the owner in plain words.
+- **Next step:** Ask the owner whether Chrome still says "Your connection to this site is not secure" in an Incognito window and after fully restarting Chrome.
 - **Then:**
-  - If there are still no scheduled runs, ask the owner before changing the job (for example re-saving the workflow file); meanwhile the owner presses Run workflow after editing the Doc.
-  - Ask the owner whether Chrome still says "Your connection to this site is not secure" in an Incognito window and after fully restarting Chrome.
   - Remind the owner to fix the missing space in the Doc's footer line "Coaching · Consulting· Education · Leadership".
   - Ask the owner to send one test sign-up through the Lens box and confirm it reaches Mailchimp.
   - Before the next design draft, bring branch preview up to main.
@@ -87,12 +85,12 @@ LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved c
   - Any GitHub setting or Squarespace DNS change (unblocks: The owner does it by hand; this session cannot.)
 
 ## Unresolved (ask before assuming)
-- Why GitHub has not started the hourly schedule (0 scheduled runs from 18:55 to 22:21 UTC on 2026-12-20). Until it does, the owner presses Run workflow after editing the Doc.
 - Chrome on the owner's computer still showed "not secure" after the certificate was issued, though the certificate verifies; most likely Chrome remembers the earlier click-through ("You have chosen to turn off security warnings"). The owner has not reported the Incognito or restart result.
 - Whether "Request a free consultation" should open a booking calendar; as of 2026-12-20 it jumps to the contact section, whose button opens Gmail compose.
 - Testimonials: none on the site; add only with permission from the people quoted.
 
 ## Unconfirmed (do not rely on these)
+- GitHub can start a scheduled run late (the first came 9 minutes late) or skip one when busy; if Doc edits seem slow, check the scheduled-run address in Verbatim, and the owner can press Run workflow.
 - Whether the Lens box sign-up works end to end: Mailchimp's site is blocked in this session.
 - Whether the job's own commits count as repository activity for GitHub's 60-day pause of hourly jobs.
 - The Leadership Lens links to mailchi.mp were never opened from here (host blocked).
