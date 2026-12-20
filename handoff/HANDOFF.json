@@ -1,137 +1,138 @@
 {
-  "title": "Selengut Consulting website: go live",
-  "date": "2026-12-18",
+  "title": "Selengut Consulting website: live and maintained",
+  "date": "2026-12-20",
   "recipient": "ai",
-  "kind": "design",
-  "objective": "Put the approved Watercolour (bolder) homepage live on selengutconsulting.com, hosted on GitHub Pages, with all of its text edited in a Google Doc that updates the website automatically. The owner must be able to edit every piece of text easily without touching code.",
-  "current_state": "Since 2026-12-20 https://selengutconsulting.com shows the new design (designer handoff v3 plus the owner's changes), built into docs/ on main by build/make_live_v3.py --doc from the owner's published Google Doc (address in build/doc-address.txt). .github/workflows/update-text-from-doc.yml rebuilds it hourly (minute 23) when the Doc's text changes; if the Doc cannot be read, the run fails and the site keeps its last version. HTTPS certificate issued and Enforce HTTPS on (http redirects to https). The environment selengut_consulting_website also allows docs.google.com. Email records were left unchanged. Branch preview equals main; future drafts go there first.",
+  "kind": "code",
+  "objective": "Keep https://selengutconsulting.com (Ita Selengut's coaching homepage) running on GitHub Pages with the designer's v3 design, its words edited by the owner in a published Google Doc that updates the site automatically. Any design or code change must be previewed and explicitly approved before it goes live.",
+  "current_state": "LIVE since 2026-12-20 18:55 UTC: designer handoff v3 plus the owner's approved changes, built into docs/ on main by build/make_live_v3.py --doc from the owner's published Google Doc. The owner's first Doc edits went live at 22:11 UTC on 2026-12-20 (commit d51c25a by github-actions[bot]); checked on the live site at 1440 and 390 px wide: no sideways scroll, no page errors, workshop count 1 / 7, all 7 drawings present. main is at 2657b10 (handoff notes); branch preview is at afbda66, behind main only by text and notes commits. Nothing uncommitted, nothing waiting for approval. HTTPS: certificate issued 2026-12-20, valid to Mar 20 2027, Enforce HTTPS on, http and www redirect to https://selengutconsulting.com. OPEN PROBLEM: the hourly Doc job runs fine when started by hand (two manual runs, both green) but GitHub had started 0 scheduled runs between 18:55 and 22:21 UTC on 2026-12-20; the job file, default branch (main), public visibility and workflow state (active) were checked and look right. This session can read GitHub's Actions run list (api.github.com returned 200 on 2026-12-20) and push to the repo, but cannot change GitHub settings or Squarespace DNS: the owner does those by hand.",
   "decisions": [
     {
-      "what": "The live design is Watercolour (bolder), concept-1-watercolor.html, not Navy & Mauve.",
-      "why": "User picked it when asked on 2026-12-18, after asking to keep the watercolour vibe but make it more striking like the Navy & Mauve concept."
+      "what": "Host on GitHub Pages from the public repo miriselengut/selengut_consulting_website, branch main, folder /docs.",
+      "why": "User: \"already connected to github, so use that.\" GitHub Pages on the free plan needs a public repo; user: \"changed to public. go ahead\"."
     },
     {
-      "what": "Text is edited in a Google Doc that the website reads automatically.",
-      "why": "User chose it over a Google Sheet, an editor page or the Squarespace builder, so the owner can edit all text easily."
+      "what": "Domain selengutconsulting.com stays registered at Squarespace; only its website records were changed: four A records to GitHub and www CNAME to miriselengut.github.io. Email (MX/TXT) records are never touched.",
+      "why": "User wanted the site on selengutconsulting.com instead of the Google Site; @selengutconsulting.com email depends on the same domain settings."
     },
     {
-      "what": "Host on GitHub Pages, using the user's connected GitHub account (miriselengut).",
-      "why": "User: \"already connected to github, so use that.\" Agreed after hearing that GitHub pauses a free account's scheduled Doc check after about two months with no changes."
+      "what": "The live design is the designer handoff v3 (design-v3/reference.html, kept unchanged) with the owner's changes applied by build/make_live_v3.py. It replaced the first live design, Watercolour (bolder), on 2026-12-20.",
+      "why": "User: \"follow this for the changes. show preivew first. NEVER go live without EXPLICIT permission\"; the owner approved the preview and chose to go live when the Doc was connected."
     },
     {
-      "what": "The site goes on the domain selengutconsulting.com.",
-      "why": "User request. The domain is registered at Squarespace, which only forwards it to the Google Site and cannot host a custom-built site."
+      "what": "Owner's approved changes on top of v3: footer credit \"Created by MiriamHudelDesignGroup\" (one word) with 203-808-6390; browser-tab icon is just the two arrows on a see-through background; narrower side margins; \"New program\" badge only on The Leader Within; \"executive directors\" before principals in the audience line; the \"Coaching gives you the time...\" paragraph larger and bolder; the four services in one row; every email button opens Gmail compose (mail.google.com); workshops shown one at a time in a looping scroller with the neighbours small and faded; designer's waves kept, moved up behind the last tile row.",
+      "why": "Owner's requests on 2026-12-20, each previewed and approved (\"margins right now look good\")."
     },
     {
-      "what": "Email for @selengutconsulting.com must keep working: change only the website records in Squarespace, never the email records.",
-      "why": "The user's email address iselengut@selengutconsulting.com depends on the same domain settings. The user asked what email had to do with it, and this was the explanation."
+      "what": "Each workshop card has a drawing of the flyer's subject, redrawn as engraved navy line art over the site's pink and blue watercolour washes (mountain and flag, dove, speech bubbles, brain, oak, flame, puzzle).",
+      "why": "User: \"don't just copy the pictures from the image, recreate them in the same vibe as the rest of the website.\""
     },
     {
-      "what": "Never include images of people or of Ita.",
-      "why": "Explicit user rule."
+      "what": "All website words come from the owner's Google Doc, shared with Publish to the web. .github/workflows/update-text-from-doc.yml reads it every hour at minute 23 (and on Run workflow), rebuilds, and pushes docs/index.html and build/site-copy.json only if the text changed. The owner's Doc edits go live without a preview; design and code changes still need a preview and approval.",
+      "why": "User: \"create google docs that contains all copy and pushes it live\"; chose \"Every hour\" and \"Publish to the web\". There is no Google connector in this session, so the Doc began as a Word file (written by build/make_copy_doc.py) that the owner uploaded and saved as a Google Doc."
     },
     {
-      "what": "Colours follow the new logo: navy and mauve, with blush, rose and periwinkle tints.",
-      "why": "User: \"the color scheme should be folloing the navy and mauve\", together with the new SS arrow logo the user supplied."
+      "what": "If the Doc cannot be read or a heading, table or field is missing, the run fails and the site keeps its last version.",
+      "why": "So a mistake in the Doc can never break the live page."
     },
     {
-      "what": "Keep the current site's setup and graphics concept: engraved line art (lighthouse, waves, bridge, ship's wheel, sprig), script lettering, and the \"Are You Looking To:\" grid, in the current site's section order.",
-      "why": "User: \"update all four with the current site's setup. want to keep the sites graphics desing concept also\"."
-    },
-    {
-      "what": "Host the live site from this same repository, made public; GitHub Pages publishes docs/ on main. docs/ is generated by build/make_live.py, never edited by hand.",
-      "why": "User chose \"Make current repo public\" on 2026-12-18; GitHub Pages on a free account needs a public repository."
-    },
-    {
-      "what": "The Leadership Lens box posts straight to the Mailchimp list (opens Mailchimp's confirmation in a new tab).",
+      "what": "The Leadership Lens box posts straight to the Mailchimp list.",
       "why": "User chose \"Send straight to Mailchimp (Recommended)\"."
-    },
-    {
-      "what": "Go live first, add Google Doc editing afterwards.",
-      "why": "User chose \"Go live now, Doc after (Recommended)\"."
-    },
-    {
-      "what": "The next homepage follows the designer handoff v3 (guide PDF, Copy-and-Links.html, Preview.html), built by build/make_live_v3.py.",
-      "why": "User, 2026-12-20: \"follow this for the changes. show preivew first. NEVER go live without EXPLICIT permission\"."
-    },
-    {
-      "what": "Credit stays \"MiriamHudelDesignGroup\" as one word; the preview's current side margins are approved.",
-      "why": "User, 2026-12-20."
-    },
-    {
-      "what": "Google Doc feeds the new design, read hourly by .github/workflows/update-text-from-doc.yml from its Publish-to-the-web address; the new design goes live when the Doc is connected (user's explicit choice).",
-      "why": "User, 2026-12-20; no Google connector here, so the Doc starts as a Word file the user uploads."
     }
   ],
   "dead_ends": [
     {
-      "what": "Starting the Google Sheet + Netlify setup without asking.",
-      "why": "User: \"do not make descions. why starting with google drive and netlify??\" Ask before choosing any tool, account, repository name or service."
+      "what": "Choosing tools or services without asking (a Google Sheet plus Netlify was started unasked).",
+      "why": "User: \"do not make descions. why starting with google drive and netlify??\" Ask before choosing any tool, account, service or setting."
     },
     {
-      "what": "The soft, airy Watercolour version from earlier on 2026-12-18.",
-      "why": "User asked to make it more striking. Superseded by the bolder version with navy and mauve painted bands."
+      "what": "Squarespace builder, Netlify and Cloudflare Pages for hosting; a private repo for GitHub Pages.",
+      "why": "Not chosen: Squarespace means rebuilding the design in its builder; Cloudflare means moving all domain settings, email included. A private repo does not work with GitHub Pages on the free plan."
     },
     {
-      "what": "Squarespace builder, Netlify and Cloudflare Pages for hosting.",
-      "why": "Not chosen. Squarespace means rebuilding the design in its builder; Cloudflare means moving all domain settings, email included."
+      "what": "PROBLEM SOLVED: \"DNS check unsuccessful\" (NotServedByPagesError) and no HTTPS certificate for about 14 hours after the Squarespace records were changed.",
+      "why": "The records were right; GitHub's checker kept the old Squarespace answer, and Check again does not reset it. Fix: Settings, Pages, Remove the custom domain and add it back (GitHub's documented step). The certificate was issued about 18:22 UTC on 2026-12-20. Do not remove and re-add again now: it would throw the certificate away."
+    },
+    {
+      "what": "PROBLEM SOLVED: docs/CNAME showed a change on every rebuild.",
+      "why": "GitHub writes it as selengutconsulting.com with no newline at the end; make_live_v3.py now writes it the same way."
+    },
+    {
+      "what": "PROBLEM SOLVED: workshop scroller cards came out half width (a percentage width inside padding) and stopped off-centre on phones (scroll-snap measures transformed boxes).",
+      "why": "Fixed with --card:min(440px,42%), no side padding, position:relative on the track, and the shrink transform on the inner .wc box instead of the article."
+    },
+    {
+      "what": "Workshop icons cut straight out of the owner's flyer image.",
+      "why": "Rejected by the owner as copied; replaced by the redrawn line art. The flyer image is not kept in the repo."
+    },
+    {
+      "what": "Watercolour waves instead of the designer's waves.",
+      "why": "Rejected: \"replace the waves to waht it was before\"; then \"move the waves up closer to the boxes\"."
+    },
+    {
+      "what": "The earlier Watercolour concepts, the Navy & Mauve concept, the copy in a Claude Doc and the Google Sheet text setup.",
+      "why": "All superseded by the v3 design and the Google Doc; kept in the repo only for reference."
     }
   ],
   "artifacts": [
     {
-      "name": "GitHub repository with every file below (paths are relative to it; README.md explains the folders)",
-      "location": "https://github.com/miriselengut/selengut_consulting_website (branch main)",
+      "name": "Repository (README.md explains the folders)",
+      "location": "https://github.com/miriselengut/selengut_consulting_website, branches main (live) and preview (drafts)",
       "status": "current"
     },
     {
-      "name": "Live site (what GitHub Pages serves) and the scripts that make it",
-      "location": "docs/; build/make_live.py, build/make_share_image.js (run both after changing concept-1-watercolor.html)",
-      "status": "built and pushed 2026-12-18; not switched on yet"
+      "name": "Live site, generated: never edit by hand",
+      "location": "docs/ (index.html, CNAME, .nojekyll, favicon.ico, favicon.png, apple-touch-icon.png, share.jpg)",
+      "status": "live, built from the Doc at d51c25a"
     },
     {
-      "name": "Proposed new homepage: designer handoff v3 plus owner's requests (credit, see-through tab icon, New program label on The Leader Within only; executive directors in the audience line, larger middle coaching paragraph, four services in one row, Gmail links; workshops one at a time in a looping scroller, side cards small and faded, each with the flyer's subject redrawn as engraved navy line art over the site's watercolour (owner rejected icons copied from the flyer); designer's waves tucked up behind the last tile row (owner rejected watercolour waves)",
-      "location": "branch preview: design-v3/reference.html (handoff Preview.html, unchanged), build/make_live_v3.py; preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V",
-      "status": "waiting for approval; not live. Supersedes the earlier concept-1 draft on that branch"
+      "name": "Designer's page and font licenses",
+      "location": "design-v3/reference.html, design-v3/licenses/",
+      "status": "final, unchanged from the designer"
     },
     {
-      "name": "Private preview link (claude.ai artifact, shared with the organization): overview page plus both concepts",
-      "location": "https://claude.ai/artifact/Ha9P93HRm35LXN9RBmvwqc (slug 8632edaa-0e07-488f-ba32-9117d9f848e3, files index.html, concept-1-watercolor.html, concept-2-navy.html)",
-      "status": "current; concept-1-watercolor.html in it is the approved design"
+      "name": "Page builder and Doc reader",
+      "location": "build/make_live_v3.py (options --doc, --out FOLDER), build/site_copy.py",
+      "status": "current"
     },
     {
-      "name": "Website copy doc (Claude Doc), edited and approved by the owner",
-      "location": "https://claude.ai/artifact/WQS13446bNsvqtN5P1cwrP",
-      "status": "final copy, 2026-12-18; matches the page and build/content.py"
+      "name": "Current site text and the Doc's address",
+      "location": "build/site-copy.json, build/doc-address.txt",
+      "status": "current; site-copy.json is rewritten by each build with --doc"
     },
     {
-      "name": "Approved design page, all artwork and logos inlined (about 1.1 MB)",
-      "location": "concept-1-watercolor.html",
-      "status": "final design"
+      "name": "Hourly Doc job",
+      "location": ".github/workflows/update-text-from-doc.yml",
+      "status": "works by hand; schedule not firing yet"
     },
     {
-      "name": "All website text in page order with a code per piece (lists: look, offer, belief, workshop, option, piece)",
-      "location": "build/content.py and build/content.csv",
-      "status": "final copy (2026-12-18); reusable as the starting text for the Google Doc"
+      "name": "Workshop drawings and their scripts",
+      "location": "art-sources/scripts/draw_workshop_icons.py, render_workshop_icons.js, paint_workshop_icons.py; output art-sources/icons/workshops/*.png",
+      "status": "current; 7 drawings"
     },
     {
-      "name": "Navy & Mauve concept",
-      "location": "concept-2-navy.html",
-      "status": "not chosen; kept for reference"
+      "name": "Share picture script; first Word version of the Doc",
+      "location": "build/make_share_image.js; build/make_copy_doc.py",
+      "status": "current"
     },
     {
-      "name": "Art sources and scripts; earlier rounds",
-      "location": "art-sources/; archive-v4/, archive-v5-soft/, screens/",
-      "status": "art-sources is reference for remaking art; the archives are superseded by concept-1-watercolor.html"
+      "name": "Preview of the v3 changes (claude.ai artifact, shared with the organization)",
+      "location": "https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V",
+      "status": "approved and live; its text is older than the Doc's"
     },
     {
-      "name": "Drafts for the rejected Google Sheet approach; older specs and overview",
-      "location": "build/body.html, live-site/, Selengut-website-text.xlsx; shared/content-v2.md to v4, index.html",
-      "status": "superseded; index.html is the preview overview"
+      "name": "First live design and earlier rounds",
+      "location": "concept-1-watercolor.html with build/make_live.py; concept-2-navy.html; index.html; archive-v4/, archive-v5-soft/, screens/, shared/, live-site/, Selengut-website-text.xlsx, build/content.py",
+      "status": "superseded by design-v3/reference.html (design) and the Google Doc (text); reference only"
+    },
+    {
+      "name": "These notes",
+      "location": "handoff/HANDOFF.json, HANDOFF.md, resume-prompt.txt",
+      "status": "current"
     }
   ],
   "verbatim": [
     {
-      "label": "Website GitHub repository (owner and name use underscores)",
+      "label": "Repository",
       "value": "https://github.com/miriselengut/selengut_consulting_website"
     },
     {
@@ -139,93 +140,108 @@
       "value": "selengutconsulting.com"
     },
     {
-      "label": "GitHub account connected",
-      "value": "miriselengut"
+      "label": "Published Google Doc (read by the job)",
+      "value": "https://docs.google.com/document/d/e/2PACX-1vQdk2NL7c4vFh0FvGZEkcKF804NzdRYQeAsfSbsOHDmwVglxtGsUmP5nL4KQ8o-scBHePQlG1dzEYTN/pub"
     },
     {
-      "label": "Current Google Site",
-      "value": "https://sites.google.com/selengutconsulting.com/selengutconsulting/home"
+      "label": "GitHub Pages A records",
+      "value": "185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153"
     },
     {
-      "label": "Leadership Lens page (keeps working after the domain moves)",
-      "value": "https://sites.google.com/selengutconsulting.com/selengutconsulting/home/leadership-lens"
+      "label": "www CNAME target",
+      "value": "miriselengut.github.io"
     },
     {
-      "label": "Workshops page used by \"The full list of sessions\"",
-      "value": "https://sites.google.com/selengutconsulting.com/selengutconsulting/home/professional-development-presentations"
+      "label": "Job name in the Actions tab",
+      "value": "Update website text from the Google Doc"
+    },
+    {
+      "label": "Job schedule",
+      "value": "23 * * * *"
+    },
+    {
+      "label": "Job's Python package",
+      "value": "pillow==13.0.0"
+    },
+    {
+      "label": "Scheduled-run check",
+      "value": "https://api.github.com/repos/miriselengut/selengut_consulting_website/actions/runs?event=schedule"
+    },
+    {
+      "label": "Rebuild from the Doc",
+      "value": "python3 build/make_live_v3.py --doc"
+    },
+    {
+      "label": "Last site change and last commit on main",
+      "value": "d51c25a, 2657b10"
+    },
+    {
+      "label": "Error GitHub showed before the domain fix",
+      "value": "NotServedByPagesError"
     },
     {
       "label": "Mailchimp address the Lens box posts to (field EMAIL)",
       "value": "https://selengutconsulting.us2.list-manage.com/subscribe/post?u=9d15c6fecaf2f15ce6f42264e&id=316d90bf0b"
     },
     {
-      "label": "Contact email",
-      "value": "iselengut@selengutconsulting.com"
+      "label": "Contact email and phone on the site",
+      "value": "iselengut@selengutconsulting.com, 917-757-6410"
     },
     {
-      "label": "Phone",
-      "value": "917-757-6410"
+      "label": "Footer credit",
+      "value": "Created by MiriamHudelDesignGroup"
     },
     {
-      "label": "Brand tagline",
-      "value": "Making Great Leaders Extraordinary."
+      "label": "Workshop page used by the workshops button",
+      "value": "https://sites.google.com/selengutconsulting.com/selengutconsulting/home/professional-development-presentations"
     },
     {
-      "label": "Name line",
-      "value": "Ita Selengut, M.S.Ed., Leadership Coach"
+      "label": "Lowercase Hebrew terms in the Leader Within quote",
+      "value": "menuchas hanefesh, and harchavas hada’as"
     },
     {
-      "label": "Navy",
-      "value": "#0C266D"
-    },
-    {
-      "label": "Mauve",
-      "value": "#9C4673"
-    },
-    {
-      "label": "Fonts",
-      "value": "family=Allura&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700"
-    },
-    {
-      "label": "Style reference site the user likes",
-      "value": "https://debbieselengut.com/"
-    },
-    {
-      "label": "GitHub Pages A records (replace the Squarespace website A records)",
-      "value": "185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153"
-    },
-    {
-      "label": "www CNAME target",
-      "value": "miriselengut.github.io"
+      "label": "Commit identity",
+      "value": "-c user.name=\"Claude\" -c user.email=\"noreply@anthropic.com\""
     }
   ],
   "preferences": [
-    "Preview everything first: no change goes live without the user's explicit approval (2026-12-20). Draft changes go on branch preview; docs/ on main is rebuilt only after approval.",
-    "Do not make decisions for the user: ask before choosing tools, accounts, services, repository names or settings (\"do not make descions\").",
-    "Explain technical things in plain, non-technical terms; the user asked what a timer, hosting and email records had to do with it.",
+    "Preview everything first; nothing goes live without the owner's explicit approval (\"NEVER go live without EXPLICIT permission\"). Drafts go on branch preview plus a claude.ai preview; main changes only after approval. Exception: the owner's own Doc edits go live by the job.",
+    "Do not make decisions for the user: ask before choosing tools, accounts, services or settings.",
+    "Explain everything in plain, non-technical words, with exact click paths for GitHub and Squarespace.",
     "Never include images of people or of Ita.",
-    "Nothing should look AI-made, in design or wording (\"looks to much like ai created it\"). Copy is in Ita's own first-person voice, plain and specific.",
-    "Never invent testimonials, facts or claims.",
-    "From the original brief, avoid hearts, leaves and floral motifs, stock imagery, overly spiritual or mystical design, and excessively busy pages.",
-    "Watercolour should be delicate and see-through, but the overall page striking and high-contrast, like the Navy & Mauve concept.",
-    "Logo pieces sit only on white or pale backgrounds; the round badge also works on navy.",
-    "Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20)."
+    "Nothing may look AI-made, in design or wording; never invent testimonials, facts or claims.",
+    "Colours follow the logo: navy and mauve, with soft see-through watercolour; the owner likes the look of https://debbieselengut.com/. From the original brief: no hearts, leaves or florals, no stock images, nothing overly spiritual or busy.",
+    "The repo is public: never commit the designer zip's START-HERE.md, its PDF guide, its private ChatGPT preview link, or the owner's flyer image, and never put personal email addresses in it.",
+    "Never touch the domain's MX or TXT records.",
+    "Hebrew terms stay lowercase (\"no capitals, hada'as\").",
+    "Commit with the identity above, end messages with the Co-Authored-By and Claude-Session lines, push with git -c push.negotiate=true push.",
+    "When a new workshop is added or a workshop title is renamed in the Doc, its card has no drawing: icons are matched by exact title in build/make_live_v3.py. Draw one in the same style and preview it."
   ],
   "open_items": {
-    "next": "Check https://api.github.com/repos/miriselengut/selengut_consulting_website/actions/runs?event=schedule for hourly runs of the Doc job. By 22:16 UTC on 2026-12-20, GitHub had started none since the job was added at 18:55 UTC. Manual runs work: the owner's first Doc edits went live at 22:11 UTC as d51c25a. If a workshop is added in the Doc, draw its icon with art-sources/scripts/draw_workshop_icons.py.",
+    "next": "Check the scheduled-run address in Verbatim for runs with event schedule, and report the result to the owner in plain words.",
     "then": [
-      "Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp."
+      "If there are still no scheduled runs, ask the owner before changing the job (for example re-saving the workflow file); meanwhile the owner presses Run workflow after editing the Doc.",
+      "Ask the owner whether Chrome still says \"Your connection to this site is not secure\" in an Incognito window and after fully restarting Chrome.",
+      "Remind the owner to fix the missing space in the Doc's footer line \"Coaching · Consulting· Education · Leadership\".",
+      "Ask the owner to send one test sign-up through the Lens box and confirm it reaches Mailchimp.",
+      "Before the next design draft, bring branch preview up to main."
     ],
-    "blocked": []
+    "blocked": [
+      {
+        "item": "Any GitHub setting or Squarespace DNS change",
+        "unblocks": "The owner does it by hand; this session cannot."
+      }
+    ]
   },
   "unresolved": [
-    "The six Leadership Lens links to mailchi.mp come from the handoff and were not checked (host blocked here).",
-    "Whether \"Schedule a free consult\" should open a booking calendar or an inquiry form (currently it jumps to the contact section and the contact button opens an email).",
-    "Testimonials: none are on the site; they can be added only with permission from principals and workshop participants."
+    "Why GitHub has not started the hourly schedule (0 scheduled runs from 18:55 to 22:21 UTC on 2026-12-20). Until it does, the owner presses Run workflow after editing the Doc.",
+    "Chrome on the owner's computer still showed \"not secure\" after the certificate was issued, though the certificate verifies; most likely Chrome remembers the earlier click-through (\"You have chosen to turn off security warnings\"). The owner has not reported the Incognito or restart result.",
+    "Whether \"Request a free consultation\" should open a booking calendar; as of 2026-12-20 it jumps to the contact section, whose button opens Gmail compose.",
+    "Testimonials: none on the site; add only with permission from the people quoted."
   ],
   "uncertain": [
-    "Which email provider @selengutconsulting.com uses: the email records were never inspected.",
-    "Whether the user wants the Navy & Mauve concept kept anywhere after launch.",
-    "Whether the Lens box sign-up works end to end: Mailchimp's site is blocked by this session's network, so only the address and field names were checked."
+    "Whether the Lens box sign-up works end to end: Mailchimp's site is blocked in this session.",
+    "Whether the job's own commits count as repository activity for GitHub's 60-day pause of hourly jobs.",
+    "The Leadership Lens links to mailchi.mp were never opened from here (host blocked)."
   ]
 }
