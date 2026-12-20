@@ -74,7 +74,7 @@ Since 2026-12-20 https://selengutconsulting.com shows the new design (designer h
 - Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
-- **Next step:** Confirm the hourly job works: ask the user to click Run workflow on the repository's Actions page (or make a small test edit in the Doc) and check the site.
+- **Next step:** Watch for owner requests. The hourly job was confirmed working on 2026-12-20 (manual run green, no change made). If a workshop is added in the Doc, draw its icon with art-sources/scripts/draw_workshop_icons.py.
 - **Then:**
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
 - **Blocked:** none
