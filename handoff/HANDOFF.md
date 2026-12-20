@@ -7,7 +7,7 @@ _State snapshot for a new AI session. Trust it over assumptions; settled decisio
 Put the approved Watercolour (bolder) homepage live on selengutconsulting.com, hosted on GitHub Pages, with all of its text edited in a Google Doc that updates the website automatically. The owner must be able to edit every piece of text easily without touching code.
 
 ## Current state
-The approved Watercolour (bolder) design is finished, with the owner's final text from the copy doc (2026-12-18). On 2026-12-18 the live site was built into docs/ in the repository (docs/index.html, CNAME, .nojekyll, site icons, share.jpg) by build/make_live.py and build/make_share_image.js, and pushed to main. The user made the repository public on 2026-12-20. It is not live yet: the user still has to turn on GitHub Pages (main, /docs) and change the website records in Squarespace. The domain still forwards to the old Google Site; email settings are unchanged. Google Doc editing is not built yet. No design feedback is outstanding. Widths checked: 1440, 700, 400 px.
+The approved Watercolour (bolder) design is finished, with the owner's final text from the copy doc (2026-12-18). On 2026-12-18 the live site was built into docs/ in the repository (docs/index.html, CNAME, .nojekyll, site icons, share.jpg) by build/make_live.py and build/make_share_image.js, and pushed to main. On 2026-12-20 the user made the repository public, turned on GitHub Pages and changed the Squarespace records. http://selengutconsulting.com now serves docs/index.html and www redirects to it, but GitHub had not yet issued the certificate (https showed *.github.io), so Enforce HTTPS is not ticked yet. This session moved to a new personal environment, selengut_consulting_website, which also allows www.selengutconsulting.com. Email records were left unchanged. Google Doc editing is not built yet. No design feedback is outstanding. Widths checked: 1440, 700, 400 px.
 
 ## Decisions (settled, do not reopen)
 - **The live design is Watercolour (bolder), concept-1-watercolor.html, not Navy & Mauve.**: User picked it when asked on 2026-12-18, after asking to keep the watercolour vibe but make it more striking like the Navy & Mauve concept.
@@ -77,14 +77,12 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - Logo pieces sit only on white or pale backgrounds; the round badge also works on navy.
 
 ## Open items
-- **Next step:** Ask the user whether GitHub Pages is on (main, /docs) and the Squarespace website records are changed.
+- **Next step:** Check that https://selengutconsulting.com has its own certificate, then have the user tick Enforce HTTPS in Settings, Pages.
 - **Then:**
-  - Confirm selengutconsulting.com shows the new page, then tick Enforce HTTPS in Settings, Pages.
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
   - Propose how the Google Doc will be laid out (headings per section, how lists and links are written) and get the user's approval before building it.
   - Build the Doc connection: a scheduled GitHub job reads the published Doc, updates concept-1-watercolor.html and reruns build/make_live.py. Explain the schedule and the 60-day pause in plain terms.
 - **Blocked:**
-  - Site on selengutconsulting.com (unblocks: User turns on Pages and changes the website records in Squarespace (forwarding off, 4 A records, www CNAME; email records untouched).)
   - Live Google Doc (unblocks: User creates or uploads the Doc in their Google account and shares or publishes it.)
 
 ## Unresolved (ask before assuming)
