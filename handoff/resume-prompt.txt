@@ -78,7 +78,7 @@ Since 2026-12-20 https://selengutconsulting.com shows the new design (designer h
 - Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
-- **Next step:** Watch for owner requests. The hourly job was confirmed working on 2026-12-20 (manual run green, no change made). If a workshop is added in the Doc, draw its icon with art-sources/scripts/draw_workshop_icons.py.
+- **Next step:** Check https://api.github.com/repos/miriselengut/selengut_consulting_website/actions/runs?event=schedule for hourly runs of the Doc job. By 22:16 UTC on 2026-12-20, GitHub had started none since the job was added at 18:55 UTC. Manual runs work: the owner's first Doc edits went live at 22:11 UTC as d51c25a. If a workshop is added in the Doc, draw its icon with art-sources/scripts/draw_workshop_icons.py.
 - **Then:**
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
 - **Blocked:** none
