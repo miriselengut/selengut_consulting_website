@@ -27,6 +27,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - **Go live first, add Google Doc editing afterwards.**: User chose "Go live now, Doc after (Recommended)".
 - **The next homepage follows the designer handoff v3 (guide PDF, Copy-and-Links.html, Preview.html), built by build/make_live_v3.py.**: User, 2026-12-20: "follow this for the changes. show preivew first. NEVER go live without EXPLICIT permission".
 - **Credit stays "MiriamHudelDesignGroup" as one word; the preview's current side margins are approved.**: User, 2026-12-20.
+- **Google Doc feeds the new design, read hourly by .github/workflows/update-text-from-doc.yml from its Publish-to-the-web address; the new design goes live when the Doc is connected (user's explicit choice).**: User, 2026-12-20; no Google connector here, so the Doc starts as a Word file the user uploads.
 
 ## Dead ends (do not retry)
 - **Starting the Google Sheet + Netlify setup without asking.**: User: "do not make descions. why starting with google drive and netlify??" Ask before choosing any tool, account, repository name or service.
@@ -77,13 +78,10 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
-- **Next step:** Wait for the user to tick Enforce HTTPS and give explicit approval; then merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push. (Certificate checks stopped: it was issued 2026-12-20.)
+- **Next step:** Wait for the user's published Google Doc link (they upload 'Selengut website text.docx', save it as a Google Doc, publish to the web). Then put the link in build/doc-address.txt on preview, test --doc, merge preview into main, run build/make_live_v3.py --doc and build/make_share_image.js, and push: that is the approved go-live.
 - **Then:**
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
-  - Propose how the Google Doc will be laid out (headings per section, how lists and links are written) and get the user's approval before building it.
-  - Build the Doc connection: a scheduled GitHub job reads the published Doc, updates concept-1-watercolor.html and reruns build/make_live.py. Explain the schedule and the 60-day pause in plain terms.
-- **Blocked:**
-  - Live Google Doc (unblocks: User creates or uploads the Doc in their Google account and shares or publishes it.)
+- **Blocked:** none
 
 ## Unresolved (ask before assuming)
 - The six Leadership Lens links to mailchi.mp come from the handoff and were not checked (host blocked here).

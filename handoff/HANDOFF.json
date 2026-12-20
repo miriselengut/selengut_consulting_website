@@ -57,6 +57,10 @@
     {
       "what": "Credit stays \"MiriamHudelDesignGroup\" as one word; the preview's current side margins are approved.",
       "why": "User, 2026-12-20."
+    },
+    {
+      "what": "Google Doc feeds the new design, read hourly by .github/workflows/update-text-from-doc.yml from its Publish-to-the-web address; the new design goes live when the Doc is connected (user's explicit choice).",
+      "why": "User, 2026-12-20; no Google connector here, so the Doc starts as a Word file the user uploads."
     }
   ],
   "dead_ends": [
@@ -208,18 +212,11 @@
     "Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20)."
   ],
   "open_items": {
-    "next": "Wait for the user to tick Enforce HTTPS and give explicit approval; then merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push. (Certificate checks stopped: it was issued 2026-12-20.)",
+    "next": "Wait for the user's published Google Doc link (they upload 'Selengut website text.docx', save it as a Google Doc, publish to the web). Then put the link in build/doc-address.txt on preview, test --doc, merge preview into main, run build/make_live_v3.py --doc and build/make_share_image.js, and push: that is the approved go-live.",
     "then": [
-      "Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.",
-      "Propose how the Google Doc will be laid out (headings per section, how lists and links are written) and get the user's approval before building it.",
-      "Build the Doc connection: a scheduled GitHub job reads the published Doc, updates concept-1-watercolor.html and reruns build/make_live.py. Explain the schedule and the 60-day pause in plain terms."
+      "Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp."
     ],
-    "blocked": [
-      {
-        "item": "Live Google Doc",
-        "unblocks": "User creates or uploads the Doc in their Google account and shares or publishes it."
-      }
-    ]
+    "blocked": []
   },
   "unresolved": [
     "The six Leadership Lens links to mailchi.mp come from the handoff and were not checked (host blocked here).",
