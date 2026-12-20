@@ -81,7 +81,7 @@
       "status": "built and pushed 2026-12-18; not switched on yet"
     },
     {
-      "name": "Proposed new homepage: designer handoff v3 plus owner's requests (credit, see-through tab icon, New program labels; round 2: executive directors in the audience line, watercolour waves, larger middle coaching paragraph, four services in one row, Gmail links)",
+      "name": "Proposed new homepage: designer handoff v3 plus owner's requests (credit, see-through tab icon, New program label on The Leader Within only; executive directors in the audience line, larger middle coaching paragraph, four services in one row, Gmail links; workshops one at a time in a looping scroller, side cards small and faded, round icons cut from the owner's flyer). Watercolour waves were tried and rejected: the designer's waves stay",
       "location": "branch preview: design-v3/reference.html (handoff Preview.html, unchanged), build/make_live_v3.py; preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V",
       "status": "waiting for approval; not live. Supersedes the earlier concept-1 draft on that branch"
     },
