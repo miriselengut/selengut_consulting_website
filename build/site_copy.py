@@ -7,7 +7,8 @@ site-copy.json. If anything in the Doc cannot be read, nothing changes.
 
 The Doc's layout: a Heading 1 for each part of the page, a Heading 2 for each piece
 of text, and the text (or a table, or a list) under it. Text before the first
-Heading 1 is instructions and is ignored, and so are (tips in brackets) in headings.
+Heading 1 is instructions and is ignored, and so are (tips in brackets) in headings
+and any part of the Doc the page no longer uses (such as the old Top banner).
 Italic and bold are kept where the page uses them. make_copy_doc.py writes the first version of the Doc as a Word file.
 """
 import html as htmllib
@@ -24,15 +25,13 @@ DOC_ADDRESS = ROOT / "build" / "doc-address.txt"
 
 # (Heading 1, key, [(Heading 2, key, kind, options)])
 # kinds: text (one paragraph), rich (one paragraph, italic/bold kept),
-# paras (one or more paragraphs), list (bullets), table (rows; first row is the
+# paras (one or more paragraphs), parasbold (paragraphs; one that is bold all the
+# way through is kept as {"bold": text} and shows large), list (bullets), table (rows; first row is the
 # column names). options: rows = exact number of rows, cols = column names.
 SPEC = [
     ("Search results", "search", [
         ("Page title", "title", "text", {}),
         ("Short description", "description", "text", {})]),
-    ("Top banner", "banner", [
-        ("Message", "text", "text", {}),
-        ("Link words", "link", "text", {})]),
     ("Menu", "menu", [
         ("Menu words", "items", "table", {"rows": 6, "cols": ["Goes to", "Menu word"]})]),
     ("Opening", "hero", [
@@ -68,7 +67,7 @@ SPEC = [
     ("About Me", "about", [
         ("Title", "title", "text", {}),
         ("Line under the title", "kicker", "text", {}),
-        ("Text", "paras", "paras", {}),
+        ("Text", "paras", "parasbold", {}),
         ("Sign-off", "signoff", "text", {}),
         ("Name", "name", "text", {}),
         ("Line under the name", "role", "text", {})]),
@@ -108,6 +107,10 @@ SPEC = [
 MENU_TARGETS = ["About", "Coaching", "Professional Development", "The Leader Within", "Leadership Lens", "Contact"]
 MENU_HREFS = ["#about", "#help", "#pd", "#leader", "#lens", "#contact"]
 FOOTER_ORDER = ["#about", "#leader", "#help", "#lens", "#pd", "#contact"]
+# Where each "Are You Looking To" tile goes, in reading order (the Doc has exactly 9).
+TILE_TARGETS = ["#help", "#teams", "#pd", "#pd", "#pd", "#teams", "#one", "#pd", "#leader"]
+# Anchors on the four services, so tiles can land on one of them.
+SERVICE_IDS = ["one", None, "teams", None]
 
 
 class CopyError(Exception):
@@ -316,6 +319,11 @@ def parse_doc_html(text):
                 value = [_plain(b["runs"]) for b in paras]
                 if not value:
                     problems.append(f"{where}: empty")
+            elif kind == "parasbold":
+                value = [{"bold": _plain(b["runs"])} if all(r[2] for r in b["runs"] if r[0].strip())
+                         else _plain(b["runs"]) for b in paras]
+                if not value:
+                    problems.append(f"{where}: empty")
             else:
                 if not tables:
                     problems.append(f"{where}: table not found")
@@ -408,10 +416,6 @@ def apply(page, c):
     sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{ea(s["description"])}">')
     sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{ea(s["description"])}">')
 
-    b = c["banner"]
-    sub(r'<div class="announcement">.*?</div>',
-        lambda m: f'<div class="announcement"><span>{e(b["text"])}</span> <a href="#contact">{e(b["link"])}</a></div>')
-
     labels = dict(zip(MENU_HREFS, c["menu"]["items"]))
     sub(r'<nav id="menu" aria-label="Main">.*?</nav>',
         lambda m: '<nav id="menu" aria-label="Main">' + "".join(f'<a href="{h}">{e(labels[h])}</a>' for h in MENU_HREFS) + "</nav>")
@@ -419,17 +423,21 @@ def apply(page, c):
         lambda m: '<nav aria-label="Footer">' + "".join(f'<a href="{h}">{e(labels[h])}</a>' for h in FOOTER_ORDER) + "</nav>")
 
     h = c["hero"]
+    name, _, role = h["kicker"].rpartition(", ")
+    who = (f'<span>{e(name)}</span><i aria-hidden="true"></i><span>{e(role)}</span>' if name
+           else f'<span>{e(h["kicker"])}</span>')
     sub(r'<div class="intro">\n.*?<div class="actions">.*?</div>\n</div>', lambda m: (
-        f'<div class="intro">\n<p class="kicker">{e(h["kicker"])}</p>\n'
+        f'<div class="intro">\n<p class="kicker who">{who}</p>\n'
         f'<h1>{runs_html(h["title"], br_before_italic=True)}</h1>\n'
         f'<p class="lead">{e(h["text"])}</p>\n'
         f'<div class="actions"><a class="btn" href="#contact">{e(h["buttons"][0])}</a>'
-        f'<a class="btn outline" href="#help">{e(h["buttons"][1])}</a></div>\n</div>'))
+        f'<a class="more" href="#help">{e(h["buttons"][1])}</a></div>\n</div>'))
 
     g = c["goals"]
     sub(r'(<section class="goals center"><div class="wrap">\n).*?</ul>', lambda m: (
         m.group(1) + f'<p class="kicker">{e(g["kicker"])}</p>\n<h2 class="script">{e(g["title"])}</h2>\n<ul class="tiles">\n'
-        + "".join(f"<li>{e(a)} <em>{e(b2)}</em></li>\n" for a, b2 in g["tiles"]) + "</ul>"))
+        + "".join(f'<li><a href="{TILE_TARGETS[i]}">{e(a)} <em>{e(b2)}</em></a></li>\n'
+                  for i, (a, b2) in enumerate(g["tiles"])) + "</ul>"))
 
     p = c["help"]
     sub(r'<div class="prose">\n.*?</div>', lambda m: (
@@ -441,7 +449,8 @@ def apply(page, c):
     def services(m):
         links = re.findall(r"<a ([^>]*)>", m.group(0))
         return ('<div class="grid services">\n' + "".join(
-            f"<article><h3>{e(n)}</h3><p>{e(t)}</p><a {links[i]}>{e(w)}</a></article>\n"
+            ("<article" + (f' id="{SERVICE_IDS[i]}"' if SERVICE_IDS[i] else "") + ">"
+             f"<h3>{e(n)}</h3><p>{e(t)}</p><a {links[i]}>{e(w)}</a></article>\n")
             for i, (n, t, w) in enumerate(p["services"])) + "</div>")
     sub(r'<div class="grid services">\n.*?</div>', services)
 
@@ -475,9 +484,14 @@ def apply(page, c):
         f'<p>{e(bg["outro"])}</p>\n<a class="btn" href="#contact">{e(bg["button"])}</a></div>' + m.group(2)))
 
     ab = c["about"]
+
+    def about_para(i, x):
+        big = isinstance(x, dict)
+        cls = " ".join(k for k in ("drop" if i == 0 else "", "big" if big else "") if k)
+        return (f'<p class="{cls}">' if cls else "<p>") + f'{e(x["bold"] if big else x)}</p>\n'
     sub(r'(<div class="art badge".*?</div>\n)<div><h2>.*?\n</div>(</div></section>)', lambda m: (
         m.group(1) + f'<div><h2>{e(ab["title"])}</h2><p class="kicker">{e(ab["kicker"])}</p>\n'
-        + "".join(("<p class=\"drop\">" if i == 0 else "<p>") + f"{e(x)}</p>\n" for i, x in enumerate(ab["paras"]))
+        + "".join(about_para(i, x) for i, x in enumerate(ab["paras"]))
         + f'<p class="sign script">{e(ab["signoff"])}</p><p class="name">{e(ab["name"])}</p>'
         f'<p class="kicker">{e(ab["role"])}</p>\n</div>' + m.group(2)))
 
@@ -500,7 +514,8 @@ def apply(page, c):
             + f'<p class="kicker">{e(ln["kicker"])}</p>\n<p class="summary">{e(ln["summary"])}</p>'))
     sub(r'<div class="grid articles">\n.*?</div>', lambda m: (
         '<div class="grid articles">\n' + "".join(
-            f'<article><h3><a href="{ea(u)}">{e(t)}</a></h3><p>{e(x)}</p></article>\n' for t, x, u in ln["issues"]) + "</div>"))
+            f'<article><h3><a href="{ea(u)}" target="_blank" rel="noopener">{e(t)}</a></h3><p>{e(x)}</p></article>\n'
+            for t, x, u in ln["issues"]) + "</div>"))
     sub(r'<label for="email">[^<]*</label>', lambda m: f'<label for="email">{e(ln["signup"])}</label>')
     sub(r'(<input type="email" id="email" name="EMAIL" )placeholder="[^"]*"', lambda m: m.group(1) + f'placeholder="{ea(ln["placeholder"])}"')
     sub(r'<button class="btn" type="submit">[^<]*</button>', lambda m: f'<button class="btn" type="submit">{e(ln["subscribe"])}</button>')

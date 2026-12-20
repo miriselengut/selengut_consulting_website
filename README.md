@@ -24,6 +24,10 @@ python3 build/make_live_v3.py --doc
 node build/make_share_image.js
 ```
 
+To preview new words before they are typed into the Doc, put them in a copy of `build/site-copy.json`
+(for example `build/preview-copy.json`) and build somewhere else:
+`python3 build/make_live_v3.py --copy build/preview-copy.json --out FOLDER`. The live site never reads that file.
+
 `build/site_copy.py` reads the Doc and puts the words into the page. `build/make_copy_doc.py` wrote the first
 version of the Doc as a Word file. Workshop drawings: `art-sources/scripts/draw_workshop_icons.py`, then
 `render_workshop_icons.js` and `paint_workshop_icons.py`.

@@ -4,6 +4,8 @@ Run from the repo folder:   python3 build/make_live_v3.py
 Build a preview elsewhere:  python3 build/make_live_v3.py --out FOLDER
 Take the text from the owner's published Google Doc first (the hourly GitHub job):
                             python3 build/make_live_v3.py --doc
+Take the text from another file (to preview new words before they are in the Doc):
+                            python3 build/make_live_v3.py --copy FILE --out FOLDER
 All the page's words come from build/site-copy.json (see build/site_copy.py).
 Never run it into docs/ (the default) without the owner's explicit approval:
 docs/ on main is what selengutconsulting.com shows.
@@ -24,7 +26,9 @@ half-converted.
 """
 import base64
 import io
+import json
 import pathlib
+import urllib.parse
 import re
 import sys
 
@@ -55,8 +59,142 @@ def swap(html, old, new, count=1, regex=False):
     return re.sub(old, lambda m: new, html) if regex else html.replace(old, new)
 
 
+# ---- Owner's changes, round 5 (2026-12-20, from the implementation handoff) ----
+# The brushstroke under "Extraordinary.": one tapered, gently curved stroke.
+BRUSH = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 24" preserveAspectRatio="none">'
+         '<path fill="#e3a6ba" d="M1.6 17.9C24 14.2 58 11.1 101 9.4c46-1.8 93-2.1 135-3.4 21-.7 40-2 57.7-3.9 '
+         '1.6-.2 2.2 1 1 1.8-7.6 4.9-25.4 8.1-46.7 10.2-37.6 3.6-79.3 5.6-121.4 7.6-35.3 1.7-65.1 3.4-118.6 '
+         '2.9-4.2-.1-6.6-1.4-6.4-3.4.1-1.2.7-2.3 0-3.3z"/>'
+         '<path fill="#e3a6ba" opacity=".55" d="M40 20.7c51-2.7 109-5.6 160-8.8 25-1.6 49-3.6 70-6.3-15 '
+         '4.4-44 7.4-70 9.1-53 3.4-106 5.5-160 6z"/></svg>')
+
+# Colours used only where the handoff names them; the site's own colours stay as they are.
+CSS5 = """
+/* Header: no navy strip above it; logo left, six links right, Contact boxed */
+:root{scroll-padding-top:99px}
+.bar{min-height:92px;gap:1.6rem}
+.brand{width:271px;max-width:none}
+header nav{gap:clamp(15px,1.65vw,28px)}
+header nav a{text-decoration-thickness:1px;text-underline-offset:.3em}
+header nav a[aria-current]{color:#803653;text-decoration:underline}
+header nav a[href="#contact"]{border:1px solid #9b4e6a;color:#803653;padding:9px 20px;text-decoration:none}
+header nav a[href="#contact"]:is(:hover,[aria-current]){background:#9b4e6a;color:#fff;text-decoration:none}
+/* Opening */
+.hero{padding:clamp(60px,5.8vw,84px) 0 clamp(46px,5vw,72px)}
+.hero .duo{grid-template-columns:53% 39.5%;column-gap:7.5%}
+.light{width:91%}
+.hero .who{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .8rem;font-size:.875rem;letter-spacing:.1em;color:var(--pink);max-width:none}
+.hero .who:before{content:'';flex:0 0 36px;height:1px;background:currentColor;opacity:.85}
+.hero .who i{flex:0 0 6px;height:6px;background:currentColor;transform:rotate(45deg);opacity:.9}
+.hero h1{font-size:11.5cqi;line-height:1.08;margin:.42em 0 .62em}
+.hero h1 em{font-size:1.25em;position:relative;display:inline-block}
+.hero h1 em:after{content:'';position:absolute;left:.03em;width:85%;bottom:-.1em;height:.2em;background:url("BRUSH") center/100% 100% no-repeat;pointer-events:none}
+.hero .lead{font-size:clamp(1.0625rem,1.25vw,1.125rem);line-height:1.75;max-width:31em}
+.hero .actions{margin-top:2rem;gap:14px 29px;align-items:center;flex-direction:row}
+.hero .btn{background:#a4526e;min-height:54px;padding:.9rem 1.5rem;font-size:.94rem;letter-spacing:.02em;width:auto;max-width:none;flex:none}
+.hero .btn:hover{background:#8c405b}
+.hero .more{display:inline-flex;align-items:center;min-height:44px;font:700 .94rem/1.4 var(--sans);letter-spacing:.02em;color:#fff;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:1px;text-underline-offset:7px}
+.hero .more:hover{color:var(--pink);text-decoration-thickness:2px}
+/* Goal tiles: each whole tile is a link */
+.tiles li{padding:0;display:grid}
+.tiles li:before{pointer-events:none}
+.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.1rem .7rem;color:inherit;text-decoration:none;outline-offset:7px}
+.tiles a:after{content:'';position:absolute;inset:-4% -3%}
+.tiles a:is(:hover,:focus-visible) em{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
+.goals .art.surf{opacity:.28}
+#one,#teams{scroll-margin-top:26px}
+.services article.hit,html:not(.js) .services article:target{border-top-color:#9b4e6a;box-shadow:inset 0 1.5px 0 #9b4e6a}
+.services article.hit h3,html:not(.js) .services article:target h3{color:#803653}
+/* About Me: the four-student story stands out in the biography */
+#about p.big{font:700 clamp(1.5625rem,2.2vw,1.875rem)/1.38 var(--serif);color:var(--blue);margin:1.2em 0;text-align:left}
+@media(prefers-reduced-motion:no-preference){.tiles li{transition:transform .2s ease}.tiles li:hover{transform:translateY(-3px)}}
+@media(min-width:1101px) and (max-width:1160px){header nav{gap:14px}.bar{gap:1.2rem}.brand{width:250px}}
+@media(max-width:1100px){
+ :root{scroll-padding-top:86px}
+ .bar{min-height:78px}
+ .brand{width:262px}
+ header nav{max-height:calc(100dvh - 86px)}
+ header nav a[href="#contact"]{border:0;padding:.8rem 0}
+ header nav a[href="#contact"]:is(:hover,[aria-current]){background:none;color:#803653;text-decoration:underline}
+ .hero .actions{gap:12px 24px}
+}
+@media(max-width:950px){
+ .hero .who{flex-direction:column;align-items:flex-start;gap:.15rem}
+ .hero .who:before,.hero .who i{display:none}
+}
+@media(max-width:900px){
+ .hero .duo{grid-template-columns:55% 39%;column-gap:6%}
+ .hero .lead{font-size:1rem}
+}
+@media(max-width:870px){
+ .hero .actions{flex-direction:column;align-items:flex-start;gap:.7rem}
+}
+@media(max-width:740px){
+ :root{scroll-padding-top:74px}
+ .bar{min-height:70px;gap:10px}
+ .brand{width:min(62%,250px)}
+ header nav{left:calc(50% - 50vw);right:auto;width:100vw;max-height:calc(100dvh - 70px);padding:.2rem 21px .8rem;border-top:1px solid #1023571f;box-shadow:0 12px 22px #0815371f}
+ header nav a{padding:.95rem 0}
+ header nav a[href="#contact"]{padding:.95rem 0}
+ .hero{padding:41px 0 clamp(1.9rem,6vw,2.4rem)}
+ .hero .duo{grid-template-columns:100%;gap:2rem}
+ .hero h1{font-size:11.65cqi;line-height:1.08;margin:.45em 0 .62em}
+ .hero h1 em{font-size:1.3em}
+ .hero .lead{font-size:1rem;line-height:1.72}
+ .hero .actions{flex-direction:column;align-items:stretch;gap:.6rem;margin-top:1.6rem}
+ .hero .btn{width:100%;min-height:51px;padding-inline:.6rem}
+ .hero .more{align-self:center}
+ .light{width:min(70%,280px)}
+ .tiles a{padding:.9rem .5rem}
+ .tiles li:nth-child(8) em{color:#fff}
+ #about p.big{font-size:1.5rem}
+}
+@media(max-width:365px){
+ .hero .btn{font-size:.875rem;white-space:normal;text-align:center}
+}
+"""
+
+# Scroll highlight in the menu (aria-current="location" on the current link only),
+# the rose rule on a service when a tile lands on it, and anchors that stay clear
+# of the header when a link with #... is opened directly.
+JS5 = r"""
+<script>(()=>{document.documentElement.classList.add('js');
+const header=document.querySelector('header'),links=[...document.querySelectorAll('#menu a')];
+const byId=new Map(links.map(a=>[a.getAttribute('href').slice(1),a])),secs=[...document.querySelectorAll('main > section')];
+let cur=null,raf=0;
+const set=a=>{if(a===cur)return;if(cur)cur.removeAttribute('aria-current');cur=a;if(a)a.setAttribute('aria-current','location')};
+const spy=()=>{raf=0;const hb=header.getBoundingClientRect().bottom,line=hb+(innerHeight-hb)*.3;let s=null;
+for(const x of secs){if(x.getBoundingClientRect().top<=line)s=x;else break}
+if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)s=secs[secs.length-1];
+set(s&&byId.get(s.id)||null)};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});
+addEventListener('resize',spy);
+const hit=id=>document.querySelectorAll('.services article').forEach(a=>a.classList.toggle('hit',!!id&&a.id===id));
+const fromHash=()=>hit(decodeURIComponent(location.hash.slice(1)));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)hit(a.getAttribute('href').slice(1))});
+addEventListener('hashchange',fromHash);fromHash();spy();
+if(location.hash.length>1){let moved=false;const stop=()=>{moved=true};
+['wheel','touchstart','keydown','mousedown'].forEach(v=>addEventListener(v,stop,{once:true,passive:true}));
+const fix=()=>{if(moved)return;const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;
+const r=document.documentElement,sb=r.style.scrollBehavior;r.style.scrollBehavior='auto';t.scrollIntoView();r.style.scrollBehavior=sb};
+fix();
+addEventListener('load',fix);if(document.fonts)document.fonts.ready.then(fix)}})()</script>
+</body>"""
+
+
+def round5(html):
+    # 1. No announcement strip above the header (the header starts at the top).
+    html = swap(html, r'<div class="announcement">.*?</div>\n', "", regex=True)
+    brush = "data:image/svg+xml," + urllib.parse.quote(BRUSH, safe=" =:/,.-")
+    html = swap(html, "</style>", CSS5.replace("BRUSH", brush.replace('"', "%22")) + "</style>")
+    html = swap(html, "</body>", JS5)
+    return html
+
+
 def main():
     copy = site_copy.load()
+    if "--copy" in sys.argv:
+        copy = json.loads(pathlib.Path(sys.argv[sys.argv.index("--copy") + 1]).read_text(encoding="utf-8"))
     if "--doc" in sys.argv:
         address = site_copy.DOC_ADDRESS.read_text(encoding="utf-8").strip() if site_copy.DOC_ADDRESS.exists() else ""
         if not address:
@@ -237,6 +375,8 @@ requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
     html = swap(html, "</style>", "\n.goals .art.surf{margin-top:-10%}"
                 "\n@media(max-width:900px){.goals .art.surf{margin-top:-8%}}"
                 "\n@media(max-width:740px){.goals .art.surf{margin-top:-9%}}\n</style>")
+
+    html = round5(html)
 
     # The words: every piece of text comes from the owner's copy.
     try:
