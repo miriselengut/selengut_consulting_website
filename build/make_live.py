@@ -1,6 +1,7 @@
 """Make the live site in docs/ from the approved design.
 
 Run from the repo folder:  python3 build/make_live.py
+(Add --out FOLDER to build a preview somewhere else instead of docs/.)
 
 It copies concept-1-watercolor.html to docs/index.html and:
 - removes the preview-only parts (search note, preview script, "Design preview" footer line)
@@ -19,6 +20,8 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "concept-1-watercolor.html"
 OUT = ROOT / "docs"
+if "--out" in sys.argv:
+    OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
 
 SITE = "https://selengutconsulting.com/"
 TITLE = "Selengut Coaching and Consulting | Making Great Leaders Extraordinary"
@@ -83,21 +86,24 @@ def main():
     (OUT / "CNAME").write_text("selengutconsulting.com\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Site icons from the logo mark, on white with a little space around it.
+    # Site icons from the logo mark. The browser-tab icons are just the two arrows on a
+    # see-through background. The iPhone home-screen icon keeps a white square, because
+    # iPhones fill a see-through background with black.
     mark = Image.open(ROOT / "art-sources/logo/logo-mark.webp").convert("RGBA")
 
-    def icon(size, pad):
-        canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    def icon(size, pad, background):
+        canvas = Image.new("RGBA", (size, size), background)
         inner = size - 2 * pad
         m = mark.copy()
         m.thumbnail((inner, inner), Image.LANCZOS)
         canvas.alpha_composite(m, ((size - m.width) // 2, (size - m.height) // 2))
-        return canvas.convert("RGB")
+        return canvas
 
-    icon(48, 3).save(OUT / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)])
-    icon(96, 6).save(OUT / "favicon.png", optimize=True)
-    icon(180, 18).save(OUT / "apple-touch-icon.png", optimize=True)
-    print(f"make_live: wrote {OUT.relative_to(ROOT)}/ ({len(html.encode()) // 1024} KB page)")
+    clear, white = (255, 255, 255, 0), (255, 255, 255, 255)
+    icon(48, 0, clear).save(OUT / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)])
+    icon(96, 0, clear).save(OUT / "favicon.png", optimize=True)
+    icon(180, 18, white).convert("RGB").save(OUT / "apple-touch-icon.png", optimize=True)
+    print(f"make_live: wrote {OUT}/ ({len(html.encode()) // 1024} KB page)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+# Every hour, read the owner's published Google Doc (address in build/doc-address.txt)
+# and, if the website text changed, rebuild the page and publish it.
+# If the Doc cannot be read or something in it is missing, this run fails and the
+# website keeps its last version. It can also be started by hand: Actions tab,
+# "Update website text from the Google Doc", Run workflow.
+# GitHub pauses hourly jobs after 60 days with no activity in the repository;
+# the Actions tab then shows a button to turn it back on.
+name: Update website text from the Google Doc
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-text
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pillow==13.0.0
+      - name: Read the Doc and rebuild the page
+        run: python3 build/make_live_v3.py --doc
+      - name: Publish if the text changed
+        run: |
+          if git diff --quiet -- docs/index.html build/site-copy.json; then
+            echo "No change in the Doc."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html build/site-copy.json
+          git commit -m "Update website text from the Google Doc"
+          git push
