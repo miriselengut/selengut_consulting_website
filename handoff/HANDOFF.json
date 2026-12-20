@@ -61,10 +61,6 @@
       "why": "User: \"do not make descions. why starting with google drive and netlify??\" Ask before choosing any tool, account, repository name or service."
     },
     {
-      "what": "Heavy, opaque watercolour splotches; bright see-through washes on navy.",
-      "why": "User wanted them \"more delicate/transprent\". The current washes are thin two-layer glazes."
-    },
-    {
       "what": "The soft, airy Watercolour version from earlier on 2026-12-18.",
       "why": "User asked to make it more striking. Superseded by the bolder version with navy and mauve painted bands."
     },
@@ -85,7 +81,7 @@
       "status": "built and pushed 2026-12-18; not switched on yet"
     },
     {
-      "name": "Proposed new homepage (2026-12-20): the designer handoff v3 (Selengut-Designer-Handoff.zip) plus the owner's requests: footer credit, see-through tab icon, New program labels",
+      "name": "Proposed new homepage: designer handoff v3 plus owner's requests (credit, see-through tab icon, New program labels; round 2: executive directors in the audience line, watercolour waves, larger middle coaching paragraph, four services in one row, Gmail links)",
       "location": "branch preview: design-v3/reference.html (handoff Preview.html, unchanged), build/make_live_v3.py; preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V",
       "status": "waiting for approval; not live. Supersedes the earlier concept-1 draft on that branch"
     },
@@ -103,11 +99,6 @@
       "name": "Approved design page, all artwork and logos inlined (about 1.1 MB)",
       "location": "concept-1-watercolor.html",
       "status": "final design"
-    },
-    {
-      "name": "Artwork stylesheet: engraving masks, watercolour washes, painted band edges, painted swatches, logo pieces",
-      "location": "shared/art.css (inlined by shared/inline_art.py)",
-      "status": "final"
     },
     {
       "name": "All website text in page order with a code per piece (lists: look, offer, belief, workshop, option, piece)",
@@ -209,7 +200,8 @@
     "Never invent testimonials, facts or claims.",
     "From the original brief, avoid hearts, leaves and floral motifs, stock imagery, overly spiritual or mystical design, and excessively busy pages.",
     "Watercolour should be delicate and see-through, but the overall page striking and high-contrast, like the Navy & Mauve concept.",
-    "Logo pieces sit only on white or pale backgrounds; the round badge also works on navy."
+    "Logo pieces sit only on white or pale backgrounds; the round badge also works on navy.",
+    "Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20)."
   ],
   "open_items": {
     "next": "Get the user's explicit approval of the preview, then merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push.",
