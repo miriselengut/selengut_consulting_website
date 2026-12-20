@@ -11,10 +11,10 @@ Following the handoff's own instructions this script:
 - removes the preview-only "No email sent" handler
 It also adds what the live site already had (canonical link, sharing tags, site
 icons, CNAME) and the owner's requests of 2026-12-20: designer credit in the
-footer, "New program" labels on The Leader Within and Leadership Lens, then
-executive directors in the audience line, watercolour waves, a larger middle
-coaching paragraph, the four services in one row, Gmail links for email, and
-in-page buttons that scroll by themselves.
+footer, a "New program" label on The Leader Within, executive directors in the
+audience line, a larger middle coaching paragraph, the four services in one row,
+Gmail links for email, in-page buttons that scroll by themselves, and the
+workshops as a sideways scroller with an icon on each (from the owner's flyer).
 It stops if any change cannot be made, so a changed reference never goes live
 half-converted.
 """
@@ -74,19 +74,17 @@ def main():
     ])
     html = swap(html, r'<link rel="icon" href="data:[^"]*">', head, regex=True)
 
-    # "New program" labels, using the header's logo mark once, in the stylesheet.
+    # "New program" label on The Leader Within, using the header's logo mark once, in the stylesheet.
     mark = re.search(r'<a class="brand"[^>]*><img src="(data:image/webp;base64,[^"]+)"', html).group(1)
     css = ("\n.prog{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .75rem;margin:0 0 1.1rem;"
            "font:700 .75rem/1.4 var(--sans);letter-spacing:.135em;text-transform:uppercase;color:var(--blue)}"
            f"\n.prog i{{width:2.2rem;aspect-ratio:475/400;background:url({mark}) center/contain no-repeat}}"
            "\n.prog b{color:#fff;background:var(--rose);padding:.38rem .7rem .32rem}"
-           "\n#lens .prog{justify-content:center}"
            "\nfooter small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem}"
            "\nfooter small a{color:var(--pink);text-decoration:none}\n</style>")
     html = swap(html, "</style>", css)
     label = '<p class="prog"><i aria-hidden="true"></i><b>New program</b> from Selengut Consulting</p>'
     html = swap(html, "<div><h2>The Leader Within</h2>", f"<div>{label}<h2>The Leader Within</h2>")
-    html = swap(html, "<h2>Leadership <span>Lens</span></h2>", f"{label}<h2>Leadership <span>Lens</span></h2>")
 
     # Footer credit beside the copyright line.
     html = swap(html, "<small>© 2026 Selengut Coaching and Consulting</small>",
@@ -97,22 +95,9 @@ def main():
     html = swap(html, '<p class="kicker">For board members, principals, educational leaders and teachers</p>',
                 '<p class="kicker">For board members, executive directors, principals, educational leaders and teachers</p>')
 
-    # Watercolour waves under the goal tiles, tucked up behind the last row.
-    def mask(name):
-        im = Image.open(ROOT / f"art-sources/washes/{name}.png").convert("L")
-        rgba = Image.new("RGBA", im.size, (0, 0, 0, 0)); rgba.putalpha(im)
-        buf = io.BytesIO(); rgba.save(buf, "WEBP", quality=82, method=6)
-        return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
-    html = swap(html, '<div class="art surf" aria-hidden="true"><i class="pool"></i><i class="ink"></i></div>',
-                '<div class="art surf" aria-hidden="true"><i class="wb"></i><i class="wm"></i><i class="wf"></i></div>')
-    css2 = ("\n.art.surf{opacity:1;width:104%;left:-2%;aspect-ratio:1600/300;margin-top:-9%;z-index:0}"
-            "\n.surf i{mask-size:100% 100%}"
-            f"\n.surf .wb{{--img:url({mask('wave-back')});--paint:#dce3f6}}"
-            f"\n.surf .wm{{--img:url({mask('wave-mid')});--paint:#8fa3de;opacity:.75}}"
-            f"\n.surf .wf{{--img:url({mask('wave-front')});--paint:#3d5a9e;opacity:.6}}"
-            "\n@media(max-width:740px){.art.surf{width:130%;left:-15%;aspect-ratio:1600/360;margin-top:-14%}}"
-    # The middle coaching paragraph, larger and bold.
-            "\n.prose p.big{font:700 clamp(1.45rem,2.15vw,1.85rem)/1.38 var(--serif);color:var(--blue);margin:1.05em 0}"
+    # The middle coaching paragraph, larger and bold. (The designer's waves stay as
+    # they are: the owner tried watercolour waves and asked for these back.)
+    css2 = ("\n.prose p.big{font:700 clamp(1.45rem,2.15vw,1.85rem)/1.38 var(--serif);color:var(--blue);margin:1.05em 0}"
             "\n.prose p.big em{font-style:italic;color:var(--rose)}"
     # The four services in one row, headings, text and links lined up.
             "\n.grid.services{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2.2rem}"
@@ -143,6 +128,90 @@ def main():
             "if(!t.matches('a,button,input,[tabindex]'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true});"
             "try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}})</script>\n</body>")
     html = swap(html, "</body>", jump)
+
+    # ---- Owner's changes, round 3 (2026-12-20) ----
+    # Professional Development: one workshop at a time in a sideways scroller, with
+    # the previous and next ones smaller and faded at the sides. It loops, so there
+    # is always one on each side. Arrows, swipe, the arrow keys and a click on a side
+    # card all move it. Without JavaScript it is a plain sideways list.
+    # Each workshop gets its round icon from the owner's flyer
+    # (art-sources/icons/workshops/, cut by art-sources/scripts/cut_workshop_icons.py).
+    icons = {"From Excuses to Excellence": "excuses", "Relationships to a T": "relationships",
+             "Don’t Be Color Blind": "colorblind", "From Tension to Trust": "tension",
+             "The Beauty of the Forest": "forest", "Spark Their Flame": "spark",
+             "Character + Competence": "character"}
+    for title, name in icons.items():
+        buf = io.BytesIO()
+        Image.open(ROOT / f"art-sources/icons/workshops/{name}.png").save(buf, "WEBP", quality=88, method=6)
+        src = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+        html = swap(html, f"<article><h3>{title}",
+                    f'<article><img class="ws-icon" src="{src}" alt="" width="88" height="88"><h3>{title}')
+    # Each card's look sits on an inner box, so the shrinking at the sides does not
+    # move the points the browser lines the cards up on.
+    a = html.index('<div class="grid workshops">')
+    b = html.index('</div>\n<a class="btn outline"', a)
+    block = html[a:b]
+    if block.count("<article>") != 7 or block.count("</article>") != 7:
+        sys.exit("make_live_v3: expected 7 workshops")
+    html = html[:a] + block.replace("<article>", '<article><div class="wc">').replace("</article>", "</div></article>") + html[b:]
+    html = swap(html, '<div class="grid workshops">',
+                '<div class="workshops" id="ws" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Workshops">')
+    html = swap(html, '</div></article>\n</div>\n<a class="btn outline" href="https://sites.google.com/selengutconsulting.com/selengutconsulting/home/professional-development-presentations">',
+                '</div></article>\n</div>\n<div class="ws-nav" hidden><button type="button" id="ws-prev" aria-label="Previous workshop">&#8249;</button>'
+                '<span id="ws-count" aria-live="polite">1 / 7</span>'
+                '<button type="button" id="ws-next" aria-label="Next workshop">&#8250;</button></div>\n'
+                '<a class="btn outline" href="https://sites.google.com/selengutconsulting.com/selengutconsulting/home/professional-development-presentations">')
+    css3 = ("\n#pd{overflow-x:clip}"
+            "\n#pd .workshops{--card:min(440px,42%);position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;"
+            "scrollbar-width:none;padding:1.6rem 0 1.4rem;margin-top:1.6rem;text-align:center;outline-offset:4px}"
+            "\n#pd .workshops::-webkit-scrollbar{display:none}"
+            "\n#pd .workshops article{flex:0 0 var(--card);scroll-snap-align:center;margin:0 .7rem;padding:0;border:0;display:flex;cursor:pointer}"
+            "\n#pd .wc{flex:1;padding:2.1rem;background:#fff;border:1px solid #eadbe3;border-top:3px solid var(--rose);"
+            "display:flex;flex-direction:column;align-items:center;transform-origin:center}"
+            "\n#pd .workshops article.on{cursor:default}"
+            "\n#pd .workshops article:before{display:none}"
+            "\n#pd .ws-icon{display:block;width:88px;height:88px;margin:0 auto 1.15rem}"
+            "\n#pd .workshops h3{font-size:clamp(1.55rem,2.2vw,1.95rem);line-height:1.2;text-wrap:balance}"
+            "\n#pd .workshops p{margin-top:.8rem;font-size:1.06rem;line-height:1.65;max-width:26em}"
+            "\n.ws-nav{display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-top:.4rem}"
+            "\n.ws-nav[hidden]{display:none}"
+            "\n.ws-nav button{width:46px;height:46px;display:grid;place-items:center;border:1.5px solid var(--blue);background:transparent;"
+            "color:var(--blue);font:400 1.9rem/1 var(--serif);cursor:pointer;padding:0 0 .2rem}"
+            "\n.ws-nav button:hover{background:var(--blue);color:#fff}"
+            "\n#ws-count{font:700 .875rem/1 var(--sans);letter-spacing:.135em;color:var(--rose);min-width:4.6em}"
+            "\n@media(max-width:900px){#pd .workshops{--card:50%}}"
+            "\n@media(max-width:740px){#pd .workshops{--card:72%;margin-inline:calc(50% - 50vw)}"
+            "#pd .workshops article{margin:0 .45rem}#pd .wc{padding:1.8rem 1.3rem 1.7rem}#pd .ws-icon{width:76px;height:76px}}\n</style>")
+    html = swap(html, "</style>", css3)
+    # Side cards shrink, fade and slide in to sit beside the middle one; cards
+    # further out fade away, so only one shows on each side.
+    carousel = r"""
+<script>(()=>{const t=document.getElementById('ws');if(!t)return;
+const real=[...t.children],n=real.length,count=document.getElementById('ws-count');
+const mk=a=>{const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('clone');return c};
+t.prepend(...real.map(mk));t.append(...real.map(mk));
+const items=[...t.children],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mid=a=>a.offsetLeft+a.offsetWidth/2;
+const near=()=>{const c=t.scrollLeft+t.clientWidth/2;let b=0,bd=1e9;items.forEach((a,i)=>{const d=Math.abs(mid(a)-c);if(d<bd){bd=d;b=i}});return b};
+const go=(i,smooth)=>t.scrollTo({left:mid(items[i])-t.clientWidth/2,behavior:smooth&&!reduce?'smooth':'auto'});
+const paint=()=>{const c=t.scrollLeft+t.clientWidth/2,s=mid(items[1])-mid(items[0]),w=items[0].offsetWidth;
+items.forEach(a=>{const r=(mid(a)-c)/s,d=Math.abs(r),k=Math.min(d,1),sc=1-.25*k,
+o=d<=1?1-.55*k:Math.max(0,.45*(1-(d-1)/.35));
+a.style.opacity=o.toFixed(3);a.style.pointerEvents=o<.05?'none':'';
+a.firstElementChild.style.transform='translateX('+(-Math.sign(r)*k*(1-sc)*w/2).toFixed(1)+'px) scale('+sc.toFixed(3)+')'});
+const i=near();items.forEach((a,k)=>a.classList.toggle('on',k===i));count.textContent=(i%n+1)+' / '+n};
+const settle=()=>{const i=near();if(i<n)go(i+n,false);else if(i>=2*n)go(i-n,false)};
+let raf=0,idle=0;
+t.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint);clearTimeout(idle);idle=setTimeout(settle,180)},{passive:true});
+document.getElementById('ws-prev').addEventListener('click',()=>go(near()-1,true));
+document.getElementById('ws-next').addEventListener('click',()=>go(near()+1,true));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(near()+(e.key==='ArrowLeft'?-1:1),true)}});
+t.addEventListener('click',e=>{const a=e.target.closest('article');if(a&&!a.classList.contains('on'))go(items.indexOf(a),true)});
+addEventListener('resize',()=>{go(near(),false);paint()});
+t.parentElement.querySelector('.ws-nav').hidden=false;
+requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
+</body>"""
+    html = swap(html, "</body>", carousel)
 
     for left in ("Preview only", 'method="dialog"'):
         if left in html:
