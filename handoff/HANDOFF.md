@@ -25,18 +25,16 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 
 ## Dead ends (do not retry)
 - **Starting the Google Sheet + Netlify setup without asking.**: User: "do not make descions. why starting with google drive and netlify??" Ask before choosing any tool, account, repository name or service.
-- **Heavy, opaque watercolour splotches; bright see-through washes on navy.**: User wanted them "more delicate/transprent". The current washes are thin two-layer glazes.
 - **The soft, airy Watercolour version from earlier on 2026-12-18.**: User asked to make it more striking. Superseded by the bolder version with navy and mauve painted bands.
 - **Squarespace builder, Netlify and Cloudflare Pages for hosting.**: Not chosen. Squarespace means rebuilding the design in its builder; Cloudflare means moving all domain settings, email included.
 
 ## Artifacts
 - **GitHub repository with every file below (paths are relative to it; README.md explains the folders)** at `https://github.com/miriselengut/selengut_consulting_website (branch main)`: current
 - **Live site (what GitHub Pages serves) and the scripts that make it** at `docs/; build/make_live.py, build/make_share_image.js (run both after changing concept-1-watercolor.html)`: built and pushed 2026-12-18; not switched on yet
-- **Proposed new homepage (2026-12-20): the designer handoff v3 (Selengut-Designer-Handoff.zip) plus the owner's requests: footer credit, see-through tab icon, New program labels** at `branch preview: design-v3/reference.html (handoff Preview.html, unchanged), build/make_live_v3.py; preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V`: waiting for approval; not live. Supersedes the earlier concept-1 draft on that branch
+- **Proposed new homepage: designer handoff v3 plus owner's requests (credit, see-through tab icon, New program labels; round 2: executive directors in the audience line, watercolour waves, larger middle coaching paragraph, four services in one row, Gmail links)** at `branch preview: design-v3/reference.html (handoff Preview.html, unchanged), build/make_live_v3.py; preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V`: waiting for approval; not live. Supersedes the earlier concept-1 draft on that branch
 - **Private preview link (claude.ai artifact, shared with the organization): overview page plus both concepts** at `https://claude.ai/artifact/Ha9P93HRm35LXN9RBmvwqc (slug 8632edaa-0e07-488f-ba32-9117d9f848e3, files index.html, concept-1-watercolor.html, concept-2-navy.html)`: current; concept-1-watercolor.html in it is the approved design
 - **Website copy doc (Claude Doc), edited and approved by the owner** at `https://claude.ai/artifact/WQS13446bNsvqtN5P1cwrP`: final copy, 2026-12-18; matches the page and build/content.py
 - **Approved design page, all artwork and logos inlined (about 1.1 MB)** at `concept-1-watercolor.html`: final design
-- **Artwork stylesheet: engraving masks, watercolour washes, painted band edges, painted swatches, logo pieces** at `shared/art.css (inlined by shared/inline_art.py)`: final
 - **All website text in page order with a code per piece (lists: look, offer, belief, workshop, option, piece)** at `build/content.py and build/content.csv`: final copy (2026-12-18); reusable as the starting text for the Google Doc
 - **Navy & Mauve concept** at `concept-2-navy.html`: not chosen; kept for reference
 - **Art sources and scripts; earlier rounds** at `art-sources/; archive-v4/, archive-v5-soft/, screens/`: art-sources is reference for remaking art; the archives are superseded by concept-1-watercolor.html
@@ -71,6 +69,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - From the original brief, avoid hearts, leaves and floral motifs, stock imagery, overly spiritual or mystical design, and excessively busy pages.
 - Watercolour should be delicate and see-through, but the overall page striking and high-contrast, like the Navy & Mauve concept.
 - Logo pieces sit only on white or pale backgrounds; the round badge also works on navy.
+- Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
 - **Next step:** Get the user's explicit approval of the preview, then merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push.
