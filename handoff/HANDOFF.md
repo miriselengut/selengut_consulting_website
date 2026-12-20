@@ -33,6 +33,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 ## Artifacts
 - **GitHub repository with every file below (paths are relative to it; README.md explains the folders)** at `https://github.com/miriselengut/selengut_consulting_website (branch main)`: current
 - **Live site (what GitHub Pages serves) and the scripts that make it** at `docs/; build/make_live.py, build/make_share_image.js (run both after changing concept-1-watercolor.html)`: built and pushed 2026-12-18; not switched on yet
+- **Proposed changes (2026-12-20): wider layout, New program labels on The Leader Within and Leadership Lens, footer credit, see-through tab icon** at `branch preview (concept-1-watercolor.html, build/make_live.py); preview https://claude.ai/artifact/83Wdpgo8AhA3BBQXBSTs6V`: waiting for approval; not live
 - **Private preview link (claude.ai artifact, shared with the organization): overview page plus both concepts** at `https://claude.ai/artifact/Ha9P93HRm35LXN9RBmvwqc (slug 8632edaa-0e07-488f-ba32-9117d9f848e3, files index.html, concept-1-watercolor.html, concept-2-navy.html)`: current; concept-1-watercolor.html in it is the approved design
 - **Website copy doc (Claude Doc), edited and approved by the owner** at `https://claude.ai/artifact/WQS13446bNsvqtN5P1cwrP`: final copy, 2026-12-18; matches the page and build/content.py
 - **Approved design page, all artwork and logos inlined (about 1.1 MB)** at `concept-1-watercolor.html`: final design
@@ -67,6 +68,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - **www CNAME target**: `miriselengut.github.io`
 
 ## Working preferences (follow these)
+- Preview everything first: no change goes live without the user's explicit approval (2026-12-20). Draft changes go on branch preview; docs/ on main is rebuilt only after approval.
 - Do not make decisions for the user: ask before choosing tools, accounts, services, repository names or settings ("do not make descions").
 - Explain technical things in plain, non-technical terms; the user asked what a timer, hosting and email records had to do with it.
 - Never include images of people or of Ita.
@@ -77,8 +79,9 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - Logo pieces sit only on white or pale backgrounds; the round badge also works on navy.
 
 ## Open items
-- **Next step:** Check that https://selengutconsulting.com has its own certificate, then have the user tick Enforce HTTPS in Settings, Pages.
+- **Next step:** Get the user's approval of the proposed changes, then merge preview into main, run build/make_live.py and build/make_share_image.js, and push.
 - **Then:**
+  - Then check that https://selengutconsulting.com has its own certificate, then have the user tick Enforce HTTPS in Settings, Pages.
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
   - Propose how the Google Doc will be laid out (headings per section, how lists and links are written) and get the user's approval before building it.
   - Build the Doc connection: a scheduled GitHub job reads the published Doc, updates concept-1-watercolor.html and reruns build/make_live.py. Explain the schedule and the 60-day pause in plain terms.
@@ -86,6 +89,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
   - Live Google Doc (unblocks: User creates or uploads the Doc in their Google account and shares or publishes it.)
 
 ## Unresolved (ask before assuming)
+- Credit line: the user typed "MiriamHudelDesignGroup" (no spaces) with 203-808-6390; asked whether it should read "Miriam Hudel Design Group".
 - Whether "Schedule a free consult" should open a booking calendar or an inquiry form (currently it jumps to the contact section and the contact button opens an email).
 - Testimonials: none are on the site; they can be added only with permission from principals and workshop participants.
 
