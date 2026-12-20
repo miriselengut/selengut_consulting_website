@@ -14,7 +14,8 @@ icons, CNAME) and the owner's requests of 2026-12-20: designer credit in the
 footer, a "New program" label on The Leader Within, executive directors in the
 audience line, a larger middle coaching paragraph, the four services in one row,
 Gmail links for email, in-page buttons that scroll by themselves, and the
-workshops as a sideways scroller with an icon on each (from the owner's flyer).
+workshops as a sideways scroller with an icon on each (the flyer's subjects drawn
+in the site's style), and the designer's waves tucked up behind the goal tiles.
 It stops if any change cannot be made, so a changed reference never goes live
 half-converted.
 """
@@ -134,8 +135,9 @@ def main():
     # the previous and next ones smaller and faded at the sides. It loops, so there
     # is always one on each side. Arrows, swipe, the arrow keys and a click on a side
     # card all move it. Without JavaScript it is a plain sideways list.
-    # Each workshop gets its round icon from the owner's flyer
-    # (art-sources/icons/workshops/, cut by art-sources/scripts/cut_workshop_icons.py).
+    # Each workshop gets an icon: the flyer's subjects, redrawn as engraved line art
+    # over the site's watercolour (art-sources/icons/workshops/; see the
+    # draw_, render_ and paint_workshop_icons scripts in art-sources/scripts/).
     icons = {"From Excuses to Excellence": "excuses", "Relationships to a T": "relationships",
              "Don’t Be Color Blind": "colorblind", "From Tension to Trust": "tension",
              "The Beauty of the Forest": "forest", "Spark Their Flame": "spark",
@@ -145,7 +147,7 @@ def main():
         Image.open(ROOT / f"art-sources/icons/workshops/{name}.png").save(buf, "WEBP", quality=88, method=6)
         src = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
         html = swap(html, f"<article><h3>{title}",
-                    f'<article><img class="ws-icon" src="{src}" alt="" width="88" height="88"><h3>{title}')
+                    f'<article><img class="ws-icon" src="{src}" alt="" width="120" height="120"><h3>{title}')
     # Each card's look sits on an inner box, so the shrinking at the sides does not
     # move the points the browser lines the cards up on.
     a = html.index('<div class="grid workshops">')
@@ -170,7 +172,7 @@ def main():
             "display:flex;flex-direction:column;align-items:center;transform-origin:center}"
             "\n#pd .workshops article.on{cursor:default}"
             "\n#pd .workshops article:before{display:none}"
-            "\n#pd .ws-icon{display:block;width:88px;height:88px;margin:0 auto 1.15rem}"
+            "\n#pd .ws-icon{display:block;width:120px;height:120px;margin:-.4rem auto .7rem}"
             "\n#pd .workshops h3{font-size:clamp(1.55rem,2.2vw,1.95rem);line-height:1.2;text-wrap:balance}"
             "\n#pd .workshops p{margin-top:.8rem;font-size:1.06rem;line-height:1.65;max-width:26em}"
             "\n.ws-nav{display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-top:.4rem}"
@@ -181,7 +183,7 @@ def main():
             "\n#ws-count{font:700 .875rem/1 var(--sans);letter-spacing:.135em;color:var(--rose);min-width:4.6em}"
             "\n@media(max-width:900px){#pd .workshops{--card:50%}}"
             "\n@media(max-width:740px){#pd .workshops{--card:72%;margin-inline:calc(50% - 50vw)}"
-            "#pd .workshops article{margin:0 .45rem}#pd .wc{padding:1.8rem 1.3rem 1.7rem}#pd .ws-icon{width:76px;height:76px}}\n</style>")
+            "#pd .workshops article{margin:0 .45rem}#pd .wc{padding:1.8rem 1.3rem 1.7rem}#pd .ws-icon{width:104px;height:104px}}\n</style>")
     html = swap(html, "</style>", css3)
     # Side cards shrink, fade and slide in to sit beside the middle one; cards
     # further out fade away, so only one shows on each side.
@@ -212,6 +214,13 @@ t.parentElement.querySelector('.ws-nav').hidden=false;
 requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
 </body>"""
     html = swap(html, "</body>", carousel)
+
+    # ---- Owner's changes, round 4 (2026-12-20) ----
+    # The designer's waves move up, tucked behind the last row of goal tiles
+    # (the tiles sit in front), so less of them shows below the boxes.
+    html = swap(html, "</style>", "\n.goals .art.surf{margin-top:-10%}"
+                "\n@media(max-width:900px){.goals .art.surf{margin-top:-8%}}"
+                "\n@media(max-width:740px){.goals .art.surf{margin-top:-9%}}\n</style>")
 
     for left in ("Preview only", 'method="dialog"'):
         if left in html:
