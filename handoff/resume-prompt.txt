@@ -26,6 +26,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - **The Leadership Lens box posts straight to the Mailchimp list (opens Mailchimp's confirmation in a new tab).**: User chose "Send straight to Mailchimp (Recommended)".
 - **Go live first, add Google Doc editing afterwards.**: User chose "Go live now, Doc after (Recommended)".
 - **The next homepage follows the designer handoff v3 (guide PDF, Copy-and-Links.html, Preview.html), built by build/make_live_v3.py.**: User, 2026-12-20: "follow this for the changes. show preivew first. NEVER go live without EXPLICIT permission".
+- **Credit stays "MiriamHudelDesignGroup" as one word; the preview's current side margins are approved.**: User, 2026-12-20.
 
 ## Dead ends (do not retry)
 - **Starting the Google Sheet + Netlify setup without asking.**: User: "do not make descions. why starting with google drive and netlify??" Ask before choosing any tool, account, repository name or service.
@@ -76,7 +77,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
-- **Next step:** Get the user's explicit approval of the preview, then merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push.
+- **Next step:** Hold go-live until HTTPS works (user, 2026-12-20): help the user remove and re-add the custom domain in Settings, Pages. Then, with the user's explicit approval, merge preview into main, run build/make_live_v3.py and build/make_share_image.js, and push.
 - **Then:**
   - Then check that https://selengutconsulting.com has its own certificate, then have the user tick Enforce HTTPS in Settings, Pages.
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
@@ -86,9 +87,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
   - Live Google Doc (unblocks: User creates or uploads the Doc in their Google account and shares or publishes it.)
 
 ## Unresolved (ask before assuming)
-- Side margins: the handoff caps content at 1120px (about 160px margins at 1440px); the user earlier asked for smaller margins.
 - The six Leadership Lens links to mailchi.mp come from the handoff and were not checked (host blocked here).
-- Credit line: the user typed "MiriamHudelDesignGroup" (no spaces) with 203-808-6390; asked whether it should read "Miriam Hudel Design Group".
 - Whether "Schedule a free consult" should open a booking calendar or an inquiry form (currently it jumps to the contact section and the contact button opens an email).
 - Testimonials: none are on the site; they can be added only with permission from principals and workshop participants.
 
