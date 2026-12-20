@@ -252,7 +252,7 @@ requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(html, encoding="utf-8")
-    (OUT / "CNAME").write_text("selengutconsulting.com\n", encoding="utf-8")
+    (OUT / "CNAME").write_text("selengutconsulting.com", encoding="utf-8")  # as GitHub writes it
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     # Tab icons: just the two arrows on a see-through background. The iPhone

@@ -7,7 +7,7 @@ _State snapshot for a new AI session. Trust it over assumptions; settled decisio
 Put the approved Watercolour (bolder) homepage live on selengutconsulting.com, hosted on GitHub Pages, with all of its text edited in a Google Doc that updates the website automatically. The owner must be able to edit every piece of text easily without touching code.
 
 ## Current state
-The approved Watercolour (bolder) design is finished, with the owner's final text from the copy doc (2026-12-18). On 2026-12-18 the live site was built into docs/ in the repository (docs/index.html, CNAME, .nojekyll, site icons, share.jpg) by build/make_live.py and build/make_share_image.js, and pushed to main. On 2026-12-20 the user made the repository public, turned on GitHub Pages and changed the Squarespace records. http://selengutconsulting.com now serves docs/index.html and www redirects to it, and https works: GitHub issued the certificate on 2026-12-20 after a second remove and re-add of the custom domain. Enforce HTTPS still to be ticked by the user. This session moved to a new personal environment, selengut_consulting_website, which also allows www.selengutconsulting.com. Email records were left unchanged. Google Doc editing is not built yet. No design feedback is outstanding. Widths checked: 1440, 700, 400 px.
+Since 2026-12-20 https://selengutconsulting.com shows the new design (designer handoff v3 plus the owner's changes), built into docs/ on main by build/make_live_v3.py --doc from the owner's published Google Doc (address in build/doc-address.txt). .github/workflows/update-text-from-doc.yml rebuilds it hourly (minute 23) when the Doc's text changes; if the Doc cannot be read, the run fails and the site keeps its last version. HTTPS certificate issued and Enforce HTTPS on (http redirects to https). The environment selengut_consulting_website also allows docs.google.com. Email records were left unchanged. Branch preview equals main; future drafts go there first.
 
 ## Decisions (settled, do not reopen)
 - **The live design is Watercolour (bolder), concept-1-watercolor.html, not Navy & Mauve.**: User picked it when asked on 2026-12-18, after asking to keep the watercolour vibe but make it more striking like the Navy & Mauve concept.
@@ -74,7 +74,7 @@ The approved Watercolour (bolder) design is finished, with the owner's final tex
 - Email buttons open a Gmail message (mail.google.com) instead of the visitor's mail app (user, 2026-12-20).
 
 ## Open items
-- **Next step:** Wait for the user's published Google Doc link (they upload 'Selengut website text.docx', save it as a Google Doc, publish to the web). Then put the link in build/doc-address.txt on preview, test --doc, merge preview into main, run build/make_live_v3.py --doc and build/make_share_image.js, and push: that is the approved go-live.
+- **Next step:** Confirm the hourly job works: ask the user to click Run workflow on the repository's Actions page (or make a small test edit in the Doc) and check the site.
 - **Then:**
   - Send one test sign-up through the Lens box on the live site to confirm it reaches Mailchimp.
 - **Blocked:** none
