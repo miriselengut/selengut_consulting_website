@@ -2,6 +2,9 @@
 
 Run from the repo folder:   python3 build/make_live_v3.py
 Build a preview elsewhere:  python3 build/make_live_v3.py --out FOLDER
+Take the text from the owner's published Google Doc first (the hourly GitHub job):
+                            python3 build/make_live_v3.py --doc
+All the page's words come from build/site-copy.json (see build/site_copy.py).
 Never run it into docs/ (the default) without the owner's explicit approval:
 docs/ on main is what selengutconsulting.com shows.
 
@@ -27,6 +30,8 @@ import sys
 
 from PIL import Image
 
+import site_copy
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "design-v3" / "reference.html"
 OUT = ROOT / "docs"
@@ -51,6 +56,17 @@ def swap(html, old, new, count=1, regex=False):
 
 
 def main():
+    copy = site_copy.load()
+    if "--doc" in sys.argv:
+        address = site_copy.DOC_ADDRESS.read_text(encoding="utf-8").strip() if site_copy.DOC_ADDRESS.exists() else ""
+        if not address:
+            print("make_live_v3: no Google Doc address in build/doc-address.txt yet; nothing to do")
+            return
+        try:
+            copy = site_copy.read_doc(address)
+        except site_copy.CopyError as err:
+            sys.exit(str(err))
+
     html = SRC.read_text(encoding="utf-8")
 
     # Sign-up: production Mailchimp form, no preview handler.
@@ -221,6 +237,14 @@ requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
     html = swap(html, "</style>", "\n.goals .art.surf{margin-top:-10%}"
                 "\n@media(max-width:900px){.goals .art.surf{margin-top:-8%}}"
                 "\n@media(max-width:740px){.goals .art.surf{margin-top:-9%}}\n</style>")
+
+    # The words: every piece of text comes from the owner's copy.
+    try:
+        html = site_copy.apply(html, copy)
+    except site_copy.CopyError as err:
+        sys.exit(str(err))
+    if "--doc" in sys.argv:
+        site_copy.save(copy)
 
     for left in ("Preview only", 'method="dialog"'):
         if left in html:
