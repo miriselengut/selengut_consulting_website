@@ -10,11 +10,16 @@ Following the handoff's own instructions this script:
 - swaps the preview's blocked sign-up for the production Mailchimp form
 - removes the preview-only "No email sent" handler
 It also adds what the live site already had (canonical link, sharing tags, site
-icons, CNAME) and the owner's requests of 2026-12-20 (designer credit in the
-footer, "New program" labels on The Leader Within and Leadership Lens).
+icons, CNAME) and the owner's requests of 2026-12-20: designer credit in the
+footer, "New program" labels on The Leader Within and Leadership Lens, then
+executive directors in the audience line, watercolour waves, a larger middle
+coaching paragraph, the four services in one row, Gmail links for email, and
+in-page buttons that scroll by themselves.
 It stops if any change cannot be made, so a changed reference never goes live
 half-converted.
 """
+import base64
+import io
 import pathlib
 import re
 import sys
@@ -86,6 +91,58 @@ def main():
     # Footer credit beside the copyright line.
     html = swap(html, "<small>© 2026 Selengut Coaching and Consulting</small>",
                 f"<small><span>© 2026 Selengut Coaching and Consulting</span><span>{CREDIT}</span></small>")
+
+    # ---- Owner's changes, round 2 (2026-12-20) ----
+    # Executive directors join the audience line, before principals.
+    html = swap(html, '<p class="kicker">For board members, principals, educational leaders and teachers</p>',
+                '<p class="kicker">For board members, executive directors, principals, educational leaders and teachers</p>')
+
+    # Watercolour waves under the goal tiles, tucked up behind the last row.
+    def mask(name):
+        im = Image.open(ROOT / f"art-sources/washes/{name}.png").convert("L")
+        rgba = Image.new("RGBA", im.size, (0, 0, 0, 0)); rgba.putalpha(im)
+        buf = io.BytesIO(); rgba.save(buf, "WEBP", quality=82, method=6)
+        return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    html = swap(html, '<div class="art surf" aria-hidden="true"><i class="pool"></i><i class="ink"></i></div>',
+                '<div class="art surf" aria-hidden="true"><i class="wb"></i><i class="wm"></i><i class="wf"></i></div>')
+    css2 = ("\n.art.surf{opacity:1;width:104%;left:-2%;aspect-ratio:1600/300;margin-top:-9%;z-index:0}"
+            "\n.surf i{mask-size:100% 100%}"
+            f"\n.surf .wb{{--img:url({mask('wave-back')});--paint:#dce3f6}}"
+            f"\n.surf .wm{{--img:url({mask('wave-mid')});--paint:#8fa3de;opacity:.75}}"
+            f"\n.surf .wf{{--img:url({mask('wave-front')});--paint:#3d5a9e;opacity:.6}}"
+            "\n@media(max-width:740px){.art.surf{width:130%;left:-15%;aspect-ratio:1600/360;margin-top:-14%}}"
+    # The middle coaching paragraph, larger and bold.
+            "\n.prose p.big{font:700 clamp(1.45rem,2.15vw,1.85rem)/1.38 var(--serif);color:var(--blue);margin:1.05em 0}"
+            "\n.prose p.big em{font-style:italic;color:var(--rose)}"
+    # The four services in one row, headings, text and links lined up.
+            "\n.grid.services{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2.2rem}"
+            "\n.services article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}"
+            "\n.services article>*{margin-top:0}.services p{margin-top:.55rem}.services a{align-self:start;justify-self:start}"
+            "\n@media(max-width:1100px){.grid.services{column-gap:1.5rem}}"
+            "\n@media(max-width:900px){.grid.services{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+            "\n@media(max-width:740px){.grid.services{grid-template-columns:100%}}\n</style>")
+    html = swap(html, "</style>", css2)
+    html = swap(html, "<p>Coaching gives you the <em>time</em>", '<p class="big">Coaching gives you the <em>time</em>')
+
+    # Email buttons and links open a Gmail message to Ita in a new tab.
+    def gmail(m):
+        subject = m.group(2) or ""
+        url = "https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=" + m.group(1)
+        if subject:
+            url += "&amp;su=" + subject
+        return f'href="{url}" target="_blank" rel="noopener"'
+    html, n = re.subn(r'href="mailto:(iselengut@selengutconsulting\.com)(?:\?subject=([^"]*))?"', gmail, html)
+    if n != 4:
+        sys.exit(f"make_live_v3: expected 4 email links, found {n}")
+
+    # In-page buttons (Request a free consultation, How coaching works and the menu)
+    # scroll to their section themselves, so they also work inside preview viewers.
+    jump = ("\n<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href^=\"#\"]');"
+            "if(!a||a.getAttribute('href').length<2)return;const t=document.getElementById(a.getAttribute('href').slice(1));"
+            "if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});"
+            "if(!t.matches('a,button,input,[tabindex]'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true});"
+            "try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}})</script>\n</body>")
+    html = swap(html, "</body>", jump)
 
     for left in ("Preview only", 'method="dialog"'):
         if left in html:
