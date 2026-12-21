@@ -111,6 +111,10 @@ FOOTER_ORDER = ["#about", "#leader", "#help", "#lens", "#pd", "#contact"]
 TILE_TARGETS = ["#help", "#teams", "#pd", "#pd", "#pd", "#teams", "#one", "#pd", "#leader"]
 # Anchors on the four services, so tiles can land on one of them.
 SERVICE_IDS = ["one", None, "teams", None]
+# The "Request a free consultation" links (opening button, One-on-one coaching,
+# Let's begin) open an email to Ita straight away, like the other email buttons.
+CONSULT = ('href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=iselengut@selengutconsulting.com'
+           '&amp;su=Free%20consultation%20request" target="_blank" rel="noopener"')
 
 
 class CopyError(Exception):
@@ -430,7 +434,7 @@ def apply(page, c):
         f'<div class="intro">\n<p class="kicker who">{who}</p>\n'
         f'<h1>{runs_html(h["title"], br_before_italic=True)}</h1>\n'
         f'<p class="lead">{e(h["text"])}</p>\n'
-        f'<div class="actions"><a class="btn" href="#contact">{e(h["buttons"][0])}</a>'
+        f'<div class="actions"><a class="btn" {CONSULT}>{e(h["buttons"][0])}</a>'
         f'<a class="more" href="#help">{e(h["buttons"][1])}</a></div>\n</div>'))
 
     g = c["goals"]
@@ -450,7 +454,7 @@ def apply(page, c):
         links = re.findall(r"<a ([^>]*)>", m.group(0))
         return ('<div class="grid services">\n' + "".join(
             ("<article" + (f' id="{SERVICE_IDS[i]}"' if SERVICE_IDS[i] else "") + ">"
-             f"<h3>{e(n)}</h3><p>{e(t)}</p><a {links[i]}>{e(w)}</a></article>\n")
+             f"<h3>{e(n)}</h3><p>{e(t)}</p><a {CONSULT if i == 0 else links[i]}>{e(w)}</a></article>\n")
             for i, (n, t, w) in enumerate(p["services"])) + "</div>")
     sub(r'<div class="grid services">\n.*?</div>', services)
 
@@ -481,7 +485,7 @@ def apply(page, c):
     sub(r'(<section class="begin[^"]*"><div class="wrap duo">\n)<div>.*?</div>(\n<div class="art wheel")', lambda m: (
         m.group(1) + f'<div><h2 class="script">{e(bg["title"])}</h2><p class="kicker">{e(bg["kicker"])}</p>\n'
         f'<p>{e(bg["intro"])}</p>\n<ul>' + "".join(f"<li>{e(x)}</li>" for x in bg["items"]) + "</ul>\n"
-        f'<p>{e(bg["outro"])}</p>\n<a class="btn" href="#contact">{e(bg["button"])}</a></div>' + m.group(2)))
+        f'<p>{e(bg["outro"])}</p>\n<a class="btn" {CONSULT}>{e(bg["button"])}</a></div>' + m.group(2)))
 
     ab = c["about"]
 
