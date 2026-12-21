@@ -182,11 +182,27 @@ addEventListener('load',fix);if(document.fonts)document.fonts.ready.then(fix)}})
 </body>"""
 
 
+# The owner's video, under How I Can Help, played by Google Drive's own player.
+# The file stays in Drive and must stay shared as "Anyone with the link".
+VIDEO_ID = "1E7EJjGBZVgVGZ6HJFqq7zloeP7ChecDA"
+VIDEO = (f'<div class="video"><iframe src="https://drive.google.com/file/d/{VIDEO_ID}/preview" '
+         'title="Video: Transformational Leadership Coaching" allow="autoplay; fullscreen" allowfullscreen '
+         'loading="lazy"></iframe></div>')
+CSS_VIDEO = """
+#help .video{max-width:880px;margin:clamp(3rem,5.2vw,4.6rem) auto 0;padding:10px;background:#fff;border:1px solid #eadbe3;border-top:3px solid var(--rose)}
+#help .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--blue)}
+@media(max-width:740px){#help .video{margin-top:2.4rem;padding:6px}}
+"""
+
+
 def round5(html):
     # 1. No announcement strip above the header (the header starts at the top).
     html = swap(html, r'<div class="announcement">.*?</div>\n', "", regex=True)
     brush = "data:image/svg+xml," + urllib.parse.quote(BRUSH, safe=" =:/,.-")
-    html = swap(html, "</style>", CSS5.replace("BRUSH", brush.replace('"', "%22")) + "</style>")
+    html = swap(html, "</style>", CSS5.replace("BRUSH", brush.replace('"', "%22")) + CSS_VIDEO + "</style>")
+    # 2. The video, after the four services and before What I Believe.
+    html = swap(html, '</div></div></section>\n<section class="beliefs', '</div>' + VIDEO + '</div></section>\n<section class="beliefs',
+                count=1)
     html = swap(html, "</body>", JS5)
     return html
 
