@@ -101,7 +101,6 @@ header nav a[href="#contact"]:is(:hover,[aria-current]){background:#9b4e6a;color
 .tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.1rem .7rem;color:inherit;text-decoration:none;outline-offset:7px}
 .tiles a:after{content:'';position:absolute;inset:-4% -3%}
 .tiles a:is(:hover,:focus-visible) em{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
-.goals .art.surf{opacity:.28}
 #one,#teams{scroll-margin-top:26px}
 .services article.hit,html:not(.js) .services article:target{border-top-color:#9b4e6a;box-shadow:inset 0 1.5px 0 #9b4e6a}
 .services article.hit h3,html:not(.js) .services article:target h3{color:#803653}
@@ -195,11 +194,52 @@ CSS_VIDEO = """
 """
 
 
+# Clouds and gulls beside "Are You Looking To…", in place of the waves (owner's
+# choice, option 3 of 6). Cut from the lighthouse drawing already on the page.
+SKY_PARTS = {"c1": (0, 0, 262, 100), "c2": (338, 146, 600, 284), "g1": (36, 186, 100, 244), "g2": (402, 410, 462, 452)}
+SKY = '<div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="g1"></i><i class="g2"></i></div>'
+CSS_SKY = """
+.goals{padding-bottom:clamp(30px,3.6vw,58px)}
+.sky{position:absolute;inset:0;pointer-events:none;font-size:clamp(3.4rem,5.6vw,5rem)}
+.sky i{position:absolute;mask:var(--img) center/contain no-repeat;background:var(--blue);opacity:.38}
+.sky .c1{width:21%;aspect-ratio:262/100;left:-1%;top:.25em}
+.sky .c2{width:20%;aspect-ratio:262/138;right:-1%;top:-.1em}
+.sky .g1{width:4.6%;aspect-ratio:64/58;left:18.5%;top:1.25em}
+.sky .g2{width:4.1%;aspect-ratio:60/42;right:14.5%;top:1.45em}
+@media(max-width:900px){
+ .sky .c1,.sky .c2{width:16%;top:1.15em}
+ .sky .c1{left:0}.sky .c2{right:0}
+ .sky .g1,.sky .g2{display:none}
+}
+@media(max-width:740px){
+ .goals .wrap{padding-top:15vw}
+ .sky .c1{width:36%;left:-2%;top:0}
+ .sky .c2{width:33%;right:-2%;top:-1.5vw}
+ .sky .g1{display:block;width:8.5%;left:44%;top:4.5vw}
+}
+"""
+
+
+def sky_css(html):
+    m = re.search(r"\.light \.ink\{--img:url\(data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)\)", html)
+    if not m:
+        sys.exit("make_live_v3: lighthouse drawing not found for the clouds and gulls")
+    light = Image.open(io.BytesIO(base64.b64decode(m.group(1))))
+    css = CSS_SKY
+    for name, box in SKY_PARTS.items():
+        buf = io.BytesIO()
+        light.crop(box).save(buf, "WEBP", lossless=True, method=6)
+        css += f".sky .{name}{{--img:url(data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()})}}\n"
+    return css
+
+
 def round5(html):
     # 1. No announcement strip above the header (the header starts at the top).
     html = swap(html, r'<div class="announcement">.*?</div>\n', "", regex=True)
     brush = "data:image/svg+xml," + urllib.parse.quote(BRUSH, safe=" =:/,.-")
-    html = swap(html, "</style>", CSS5.replace("BRUSH", brush.replace('"', "%22")) + CSS_VIDEO + "</style>")
+    html = swap(html, "</style>", CSS5.replace("BRUSH", brush.replace('"', "%22")) + CSS_VIDEO + sky_css(html) + "</style>")
+    # 3. Clouds and gulls by the "Are You Looking To…" heading, in place of the waves.
+    html = swap(html, '<div class="art surf" aria-hidden="true"><i class="pool"></i><i class="ink"></i></div>', SKY)
     # 2. The video, after the four services and before What I Believe.
     html = swap(html, '</div></div></section>\n<section class="beliefs', '</div>' + VIDEO + '</div></section>\n<section class="beliefs',
                 count=1)
@@ -385,12 +425,8 @@ requestAnimationFrame(()=>{go(n,false);paint()})})()</script>
 </body>"""
     html = swap(html, "</body>", carousel)
 
-    # ---- Owner's changes, round 4 (2026-12-20) ----
-    # The designer's waves move up, tucked behind the last row of goal tiles
-    # (the tiles sit in front), so less of them shows below the boxes.
-    html = swap(html, "</style>", "\n.goals .art.surf{margin-top:-10%}"
-                "\n@media(max-width:900px){.goals .art.surf{margin-top:-8%}}"
-                "\n@media(max-width:740px){.goals .art.surf{margin-top:-9%}}\n</style>")
+    # (Round 4, the designer's waves tucked behind the tiles, was replaced in
+    # round 5 by clouds and gulls beside the heading: see round5.)
 
     html = round5(html)
 
